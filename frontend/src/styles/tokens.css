@@ -1,0 +1,76 @@
+:root {
+  color-scheme: light;
+
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-secondary: #f4f4f5;
+  --text: #18181b;
+  --text-secondary: #71717a;
+  --text-muted: #a1a1aa;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-subtle: #eff6ff;
+  --accent-text: #ffffff;
+
+  --positive: #157347;
+  --positive-subtle: #f3faf6;
+  --negative: #b42318;
+  --negative-subtle: #fef3f2;
+  --warning: #92400e;
+  --warning-subtle: #fffbeb;
+
+  --chart-1: #2563eb;
+  --chart-2: #18181b;
+  --chart-3: #71717a;
+  --chart-4: #b45309;
+  --partition-estimation: #f4f4f5;
+  --partition-validation: #eff6ff;
+  --partition-test: #fff7ed;
+  --partition-opacity: 0.72;
+  --overlay: rgb(24 24 27 / 42%);
+  --focus: #2563eb;
+
+  --font-sans: "Geist Variable", "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", "Cascadia Mono", ui-monospace, monospace;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --radius-sm: 4px;
+  --radius-control: 6px;
+  --radius-panel: 8px;
+
+  --border-width: 1px;
+  --shadow-none: none;
+  --shadow-overlay: none;
+
+  --duration: 120ms;
+
+  --sidebar-width: 232px;
+  --header-height: 56px;
+  --control-height: 32px;
+  --content-padding: 32px;
+}

@@ -1,0 +1,15 @@
+import { Link } from 'react-router-dom'
+
+import { PageHeader } from '../../components/ui/PageHeader.tsx'
+import styles from './NotFound.module.css'
+
+export function NotFoundPage() {
+  return (
+    <>
+      <PageHeader title="Page not found" subtitle="No page is registered at this address." />
+      <p className={styles.back}>
+        <Link to="/">Return to workload overview</Link>
+      </p>
+    </>
+  )
+}
