@@ -1,6 +1,11 @@
 .page {
   display: grid;
   gap: var(--space-4);
+  max-width: 1120px;
+}
+
+.page > header {
+  margin-bottom: 0;
 }
 
 .kpis {
@@ -33,7 +38,8 @@
 .chartMeta {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3) var(--space-5);
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-2);
 }
 
 .key {
@@ -168,8 +174,9 @@
 
 .links {
   display: flex;
-  gap: var(--space-4);
-  margin-top: var(--space-4);
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
   font-size: var(--text-sm);
 }
 
@@ -230,7 +237,59 @@
 }
 
 .chartSlot {
-  min-height: 480px;
+  min-height: 360px;
+}
+
+.performance {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.performance p:first-child {
+  color: var(--text);
+}
+
+.tools {
+  position: relative;
+}
+
+.toolsMenu {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + var(--space-1));
+  left: 0;
+  display: grid;
+  min-width: 168px;
+  padding: var(--space-1);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.toolsMenu button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--control-height);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.toolsMenu button:hover,
+.toolsMenu button:focus-visible {
+  background: var(--surface-secondary);
+}
+
+.toolsMenu button[aria-checked='true'] {
+  font-weight: var(--weight-medium);
 }
 
 .inlineNote {
@@ -249,15 +308,15 @@
 }
 
 .skeletonTitle {
-  height: 64px;
+  height: 88px;
 }
 
 .skeletonKpis {
-  height: 112px;
+  height: 84px;
 }
 
 .skeletonChart {
-  height: 520px;
+  height: 360px;
 }
 
 @media (max-width: 1099px) {
@@ -286,24 +345,10 @@
 }
 
 @media (max-width: 720px) {
-  .kpis,
   .columns,
   .model dl,
   .partitionList,
   .compositionList {
     grid-template-columns: 1fr;
-  }
-
-  .kpis > * {
-    border-top: var(--border-width) solid var(--border);
-    border-left: 0;
-  }
-
-  .kpis > :first-child {
-    border-top: 0;
-  }
-
-  .kpis > :nth-child(even) {
-    border-left: 0;
   }
 }

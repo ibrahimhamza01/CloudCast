@@ -12,6 +12,10 @@ const timeFormat = new Intl.DateTimeFormat('en-GB', {
   hourCycle: 'h23',
 })
 
+export function formatUtcClock(iso: string): string {
+  return `${timeFormat.format(new Date(iso))} UTC`
+}
+
 export function formatUtc(iso: string, withTime = false): string {
   const date = new Date(iso)
   const day = dateFormat.format(date)

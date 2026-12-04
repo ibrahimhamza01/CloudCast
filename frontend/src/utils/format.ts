@@ -18,6 +18,21 @@ export function formatTokens(value: number): string {
   return tokenFormat.format(Math.round(value))
 }
 
+export function formatCompact(value: number): string {
+  const absolute = Math.abs(value)
+  if (absolute < 10000) return formatTokens(value)
+  const digits = absolute >= 100000 ? 0 : 1
+  const compact = new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  })
+  return `${compact.format(value / 1000)}k`
+}
+
+export function formatUnsignedPercent(value: number): string {
+  return formatPercent(Math.abs(value)).replace(/^\+/, '')
+}
+
 export function formatRmse(value: number): string {
   return rmseFormat.format(value)
 }

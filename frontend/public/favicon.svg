@@ -1,10 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
   <style>
-    path { stroke: #18181b; }
+    .history { stroke: #18181b; }
+    .origin { stroke: #a1a1aa; }
+    .forecast { stroke: #2563eb; }
     @media (prefers-color-scheme: dark) {
-      path { stroke: #f4f4f5; }
+      .history { stroke: #f4f4f5; }
+      .origin { stroke: #71717a; }
+      .forecast { stroke: #60a5fa; }
     }
   </style>
-  <path d="M5 23.5h22" stroke-width="1.7" stroke-linecap="round"/>
-  <path d="M6 19.5 10 17.5 13.5 20.5 18 10.5 22 14.5 26.5 8.5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="origin" d="M17.4 6.2v19.6" stroke-width="1.5" stroke-linecap="round"/>
+  <path class="history" d="M4.6 21.8 8.6 17.8 11.8 20 15.6 11.8 17.4 14" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="forecast" d="M17.4 14 21.6 11.8 24.6 13.4 27.8 10" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

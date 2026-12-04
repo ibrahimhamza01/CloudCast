@@ -15,7 +15,7 @@ import { NotFoundPage } from './pages/NotFound/NotFoundPage.tsx'
 import { TimeSeriesAnalysisPage } from './pages/TimeSeriesAnalysis/TimeSeriesAnalysisPage.tsx'
 import { queryClient } from './services/queryClient.ts'
 
-const OverviewPage = lazy(() => import('./pages/Overview/OverviewPage.tsx'))
+const HomePage = lazy(() => import('./pages/Home/HomePage.tsx'))
 
 export default function App() {
   return (
@@ -28,8 +28,8 @@ export default function App() {
                 <Route
                   index
                   element={
-                    <Suspense fallback={<LoadingState label="Loading overview" />}>
-                      <OverviewPage />
+                    <Suspense fallback={<LoadingState label="Loading CloudCast" />}>
+                      <HomePage />
                     </Suspense>
                   }
                 />

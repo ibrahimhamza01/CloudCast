@@ -14,7 +14,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-3);
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
 }
 
 .controls {
@@ -27,7 +27,7 @@
 }
 
 .plot {
-  height: 420px;
+  height: var(--plot-height, 420px);
 }
 
 .frame:fullscreen .plot {
@@ -36,6 +36,6 @@
 
 @media (max-width: 720px) {
   .plot {
-    height: 300px;
+    height: min(var(--plot-height, 420px), 280px);
   }
 }

@@ -1,13 +1,5 @@
-import { ApiError } from '../../services/api.ts'
-import { queryClient } from '../../services/queryClient.ts'
-import {
-  useDataset,
-  useForecastState,
-  useOverview,
-  useReadiness,
-  useSeries,
-  useTestReplay,
-} from '../../services/queries.ts'
+import { Link } from 'react-router-dom'
+
 import { ButtonLink } from '../../components/ui/Button.tsx'
 import { EmptyState } from '../../components/ui/EmptyState.tsx'
 import { ErrorState } from '../../components/ui/ErrorState.tsx'
@@ -15,19 +7,21 @@ import { LoadingState } from '../../components/ui/LoadingState.tsx'
 import { Metric } from '../../components/ui/Metric.tsx'
 import { PageHeader } from '../../components/ui/PageHeader.tsx'
 import { Panel } from '../../components/ui/Panel.tsx'
+import { ApiError } from '../../services/api.ts'
+import { queryClient } from '../../services/queryClient.ts'
+import { useDataset, useOverview, useReadiness, useSeries } from '../../services/queries.ts'
+import type { ReferenceComparison } from '../../types/api.ts'
 import {
+  formatCompact,
   formatPercent,
   formatRmse,
   formatTokens,
+  formatUnsignedPercent,
   improvementPhrase,
   improvementTone,
 } from '../../utils/format.ts'
 import { formatUtc } from '../../utils/time.ts'
 import { CompositionBar } from './CompositionBar.tsx'
-import { HorizonComparison } from './HorizonComparison.tsx'
-import { ModelSummary } from './ModelSummary.tsx'
-import { PartitionBar } from './PartitionBar.tsx'
-import { TestReplayChart } from './TestReplayChart.tsx'
 import { WorkloadChart } from './WorkloadChart.tsx'
 import styles from './Overview.module.css'
 
@@ -36,13 +30,21 @@ function messageOf(error: unknown): string {
   return 'The overview could not be loaded.'
 }
 
+function horizonCaveat(rows: ReferenceComparison[]): string | null {
+  const worse = rows.filter((row) => row.improvement_percent < 0).sort((a, b) => a.horizon - b.horizon)
+  if (worse.length === 0) return null
+  const parts = worse.map((row) => {
+    const label = row.mode === 'fixed' ? `the ${row.horizon.toLocaleString('en-US')}-step fixed origin` : `the ${row.horizon}-minute horizon`
+    return `${label} is ${formatUnsignedPercent(row.improvement_percent)} higher RMSE than ${row.baseline}`
+  })
+  return `Longer horizons do not all improve on the reference: ${parts.join('; ')}.`
+}
+
 export default function OverviewPage() {
   const readiness = useReadiness()
   const overview = useOverview()
   const dataset = useDataset()
   const series = useSeries()
-  const state = useForecastState()
-  const replay = useTestReplay(state.data?.model)
 
   function retry() {
     void queryClient.invalidateQueries()
@@ -72,53 +74,58 @@ export default function OverviewPage() {
   const summary = overview.data
   const performance = summary.test_performance
   const improvement = performance?.improvement_percent
-  const primaryComparison = performance?.reference_comparisons.find(
-    (row) => row.mode === 'rolling' && row.horizon === performance.primary_horizon,
-  )
-  const partitions = dataset.data.partitions
-  const composition = dataset.data.composition
+  const baseline = performance?.reference_baseline
+  const rmse = performance?.primary_test_rmse
+  const caveat = performance ? horizonCaveat(performance.reference_comparisons) : null
+  const selection = summary.selection
 
   return (
     <div className={styles.page}>
       <PageHeader
         title="Workload overview"
-        subtitle="Historical Azure LLM inference demand and forecast performance."
-        meta={`${summary.observation_count.toLocaleString('en-US')} minutes · ${formatUtc(summary.period.start, true)} – ${formatUtc(summary.period.end, true)}`}
-        actions={<ButtonLink to="/forecast">Open Forecast Lab</ButtonLink>}
+        subtitle="CloudCast forecasts generated-token demand for LLM inference. The series on this page is the historical Azure trace, recorded in UTC."
+        meta={`${formatUtc(summary.period.start, true)} – ${formatUtc(summary.period.end, true)} · ${summary.observation_count.toLocaleString('en-US')} minutes`}
+        actions={<ButtonLink to="/forecast">Generate a forecast</ButtonLink>}
       />
 
       <section className={styles.kpis} aria-label="Primary metrics">
         <Metric
           label="Mean demand"
-          value={formatTokens(summary.mean_generated_tokens)}
+          value={formatCompact(summary.mean_generated_tokens)}
+          exact={`${formatTokens(summary.mean_generated_tokens)} ${summary.unit}`}
           unit={summary.unit}
         />
         <Metric
           label="Peak demand"
-          value={formatTokens(summary.peak_generated_tokens)}
+          value={formatCompact(summary.peak_generated_tokens)}
+          exact={`${formatTokens(summary.peak_generated_tokens)} ${summary.unit} at ${formatUtc(summary.peak_at, true)}`}
           unit={summary.unit}
           detail={formatUtc(summary.peak_at, true)}
         />
         <Metric
-          label="15-minute test RMSE"
-          value={performance?.primary_test_rmse == null ? 'Unavailable' : formatRmse(performance.primary_test_rmse)}
-          unit={performance?.primary_test_rmse == null ? undefined : 'rolling origin'}
-          detail={
-            primaryComparison?.n
-              ? `n=${primaryComparison.n.toLocaleString('en-US')} · horizon ${performance?.primary_horizon}`
-              : undefined
-          }
+          label="15-minute test error"
+          value={rmse == null ? 'Unavailable' : formatCompact(rmse)}
+          exact={rmse == null ? undefined : `${formatRmse(rmse)} RMSE at ${performance?.primary_horizon} minutes`}
+          unit={rmse == null ? undefined : 'RMSE'}
         />
         <Metric
-          label={performance?.reference_baseline ? `Improvement vs ${performance.reference_baseline}` : 'Test improvement'}
+          label={baseline ? `Versus ${baseline}` : '15-minute comparison'}
           value={improvement == null ? 'Unavailable' : formatPercent(improvement)}
+          exact={
+            improvement == null || baseline == null
+              ? undefined
+              : `${formatPercent(improvement)} ${improvementPhrase(improvement)} than ${baseline} at 15 minutes`
+          }
           unit={improvement == null ? undefined : improvementPhrase(improvement)}
-          detail={performance?.primary_horizon ? `${performance.primary_horizon}-minute test RMSE` : undefined}
           tone={improvement == null ? 'neutral' : improvementTone(improvement)}
         />
       </section>
 
-      <Panel title="Generated-token demand" description={dataset.data.source}>
+      <Panel
+        title="Generated-token demand"
+        description="One-minute demand across the recorded period."
+        actions={<Link to="/data">Data Explorer</Link>}
+      >
         <div className={styles.chartSlot}>
           {series.isPending ? <LoadingState label="Loading workload series" /> : null}
           {series.isError ? (
@@ -127,56 +134,47 @@ export default function OverviewPage() {
           {series.data ? (
             <WorkloadChart
               series={series.data}
-              partitions={partitions}
+              partitions={dataset.data.partitions}
               rangeStart={dataset.data.range.start}
               rangeEnd={dataset.data.range.end}
+              quietBands
             />
           ) : null}
         </div>
       </Panel>
 
       <div className={styles.columns}>
-        <Panel title="Sample partition" description="Chronological estimation, validation, and test blocks.">
-          <PartitionBar partitions={partitions} total={dataset.data.observation_count} />
+        <Panel title="Workload composition" description="Conversation and code-completion demand across the full trace.">
+          <CompositionBar composition={dataset.data.composition} />
         </Panel>
-        <Panel title="Service composition" description="Generated-token totals across the full trace.">
-          <CompositionBar composition={composition} />
-        </Panel>
-      </div>
-
-      <div className={styles.columns}>
-        <Panel title="Selected model" description="Chosen by strict 15-minute validation RMSE, then refit for the test day.">
-          {state.isPending ? <LoadingState label="Loading forecast state" /> : null}
-          {state.isError ? (
-            <ErrorState title="Forecast state is unavailable" message={messageOf(state.error)} onRetry={() => void state.refetch()} />
-          ) : null}
-          {state.isSuccess ? <ModelSummary overview={summary} state={state.data} /> : null}
-        </Panel>
-        <Panel title="Rolling test horizons" description="SARIMA against the validation-selected reference at each rolling horizon.">
-          {performance ? (
-            <HorizonComparison rows={performance.reference_comparisons} />
+        <Panel title="Forecast performance" description="The published 15-minute test result for the selected model.">
+          {performance && rmse != null && improvement != null && baseline ? (
+            <div className={styles.performance}>
+              <p>
+                Test RMSE is {formatRmse(rmse)}, {formatPercent(improvement)} {improvementPhrase(improvement)} than {baseline}.
+              </p>
+              {selection ? (
+                <p>
+                  {selection.model} on the {selection.scale} scale, chosen by {selection.selection_horizon}-minute validation performance.
+                  The test period was not used to select it.
+                </p>
+              ) : null}
+              {caveat ? <p>{caveat}</p> : null}
+              {summary.whiteness?.whiteness_rejected ? (
+                <p>Residual whiteness is rejected, so the model does not account for every pattern in the series.</p>
+              ) : null}
+              <nav className={styles.links} aria-label="Related research">
+                <Link to="/forecast">Forecast Lab</Link>
+                <Link to="/models">Model comparison</Link>
+                <Link to="/diagnostics">Diagnostics</Link>
+                <Link to="/methodology">Methodology</Link>
+              </nav>
+            </div>
           ) : (
-            <EmptyState title="Test comparison unavailable" message="The published test metrics were not returned." />
+            <EmptyState title="Forecast performance unavailable" message="The published 15-minute test result was not returned." />
           )}
         </Panel>
       </div>
-
-      <Panel
-        title="Day 5 rolling forecasts"
-        description="Historical 15-minute rolling-origin test performance. Each point is a separate origin, not one multi-step path."
-      >
-        {state.isSuccess && replay.isPending ? <LoadingState label="Loading rolling test forecasts" /> : null}
-        {replay.isError ? (
-          <ErrorState title="Rolling test forecasts are unavailable" message={messageOf(replay.error)} onRetry={() => void replay.refetch()} />
-        ) : null}
-        {replay.data ? <TestReplayChart replay={replay.data} /> : null}
-        {!state.isPending && !state.isSuccess ? (
-          <EmptyState
-            title="Rolling forecast not requested"
-            message="The selected model name did not load, so the official Day 5 replay was not requested."
-          />
-        ) : null}
-      </Panel>
     </div>
   )
 }

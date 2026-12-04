@@ -1,5 +1,5 @@
 import { Download, Hand, RotateCcw, ZoomIn } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { ChartErrorBoundary, ChartFrame } from '../../components/charts/ChartFrame.tsx'
 import { CloudChart } from '../../components/charts/CloudChart.tsx'
@@ -27,13 +27,111 @@ type WorkloadChartProps = {
   partitions: DatasetPartitions
   rangeStart: string
   rangeEnd: string
+  quietBands?: boolean
+}
+
+function ChartTools({
+  dragmode,
+  onDragmode,
+  onReset,
+  onExport,
+  exportDisabled,
+}: {
+  dragmode: 'zoom' | 'pan'
+  onDragmode: (mode: 'zoom' | 'pan') => void
+  onReset: () => void
+  onExport: () => void
+  exportDisabled: boolean
+}) {
+  const [open, setOpen] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const menu = rootRef.current?.querySelector<HTMLElement>('[role="menu"] button')
+    menu?.focus()
+    function onPointer(event: PointerEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
+    }
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        rootRef.current?.querySelector<HTMLButtonElement>('button')?.focus()
+      }
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  return (
+    <div className={styles.tools} ref={rootRef}>
+      <Button aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+        Tools
+      </Button>
+      {open ? (
+        <div role="menu" className={styles.toolsMenu} aria-label="Chart tools">
+          <button
+            type="button"
+            role="menuitemcheckbox"
+            aria-checked={dragmode === 'zoom'}
+            onClick={() => {
+              onDragmode('zoom')
+              setOpen(false)
+            }}
+          >
+            <ZoomIn size={15} strokeWidth={1.75} aria-hidden="true" />
+            Zoom
+          </button>
+          <button
+            type="button"
+            role="menuitemcheckbox"
+            aria-checked={dragmode === 'pan'}
+            onClick={() => {
+              onDragmode('pan')
+              setOpen(false)
+            }}
+          >
+            <Hand size={15} strokeWidth={1.75} aria-hidden="true" />
+            Pan
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              onReset()
+              setOpen(false)
+            }}
+          >
+            <RotateCcw size={15} strokeWidth={1.75} aria-hidden="true" />
+            Reset view
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              onExport()
+              setOpen(false)
+            }}
+            disabled={exportDisabled}
+          >
+            <Download size={15} strokeWidth={1.75} aria-hidden="true" />
+            Export CSV
+          </button>
+        </div>
+      ) : null}
+    </div>
+  )
 }
 
 function midpoint(start: string, end: string): string {
   return new Date((Date.parse(start) + Date.parse(end)) / 2).toISOString()
 }
 
-export function WorkloadChart({ series, partitions, rangeStart, rangeEnd }: WorkloadChartProps) {
+export function WorkloadChart({ series, partitions, rangeStart, rangeEnd, quietBands = false }: WorkloadChartProps) {
   const palette = useChartTheme()
   const [column, setColumn] = useState<WorkloadColumn>('total_generated_tokens')
   const [rangeKey, setRangeKey] = useState<RangeKey>('all')
@@ -97,11 +195,11 @@ export function WorkloadChart({ series, partitions, rangeStart, rangeEnd }: Work
         y0: 0,
         y1: 1,
         fillcolor: region.color,
-        opacity: palette.partitionOpacity,
+        opacity: quietBands ? palette.partitionOpacity * 0.4 : palette.partitionOpacity,
         line: { width: 0 },
         layer: 'below',
       })),
-      annotations: regions.map((region) => ({
+      annotations: quietBands ? [] : regions.map((region) => ({
         x: toPlotDate(midpoint(region.window.start, region.window.end)),
         y: 0.98,
         xref: 'x',
@@ -112,7 +210,7 @@ export function WorkloadChart({ series, partitions, rangeStart, rangeEnd }: Work
         font: { size: 11, color: palette.muted, family: base.font.family },
       })),
     }
-  }, [column, customEnd, customStart, dragmode, filtered, palette, rangeKey, resetToken, unit, windows])
+  }, [column, customEnd, customStart, dragmode, filtered, palette, quietBands, rangeKey, resetToken, unit, windows])
 
   const data = [
     {
@@ -143,6 +241,7 @@ export function WorkloadChart({ series, partitions, rangeStart, rangeEnd }: Work
   return (
     <ChartErrorBoundary>
       <ChartFrame
+        height={300}
         toolbar={
           <>
             <SegmentedControl
@@ -187,22 +286,13 @@ export function WorkloadChart({ series, partitions, rangeStart, rangeEnd }: Work
                 </label>
               </>
             ) : null}
-            <Button aria-pressed={dragmode === 'zoom'} onClick={() => setDragmode('zoom')}>
-              <ZoomIn size={15} strokeWidth={1.75} aria-hidden="true" />
-              Zoom
-            </Button>
-            <Button aria-pressed={dragmode === 'pan'} onClick={() => setDragmode('pan')}>
-              <Hand size={15} strokeWidth={1.75} aria-hidden="true" />
-              Pan
-            </Button>
-            <Button onClick={() => setResetToken((value) => value + 1)}>
-              <RotateCcw size={15} strokeWidth={1.75} aria-hidden="true" />
-              Reset
-            </Button>
-            <Button onClick={exportCsv} disabled={filtered.length === 0}>
-              <Download size={15} strokeWidth={1.75} aria-hidden="true" />
-              CSV
-            </Button>
+            <ChartTools
+              dragmode={dragmode}
+              onDragmode={setDragmode}
+              onReset={() => setResetToken((value) => value + 1)}
+              onExport={exportCsv}
+              exportDisabled={filtered.length === 0}
+            />
           </>
         }
       >
@@ -217,11 +307,13 @@ export function WorkloadChart({ series, partitions, rangeStart, rangeEnd }: Work
       <div className={styles.chartMeta}>
         <p>{resolution}</p>
         <p>{dragmode === 'zoom' ? 'Scroll or drag to zoom. Double-click to reset.' : 'Drag to pan.'}</p>
-        <ul className={styles.key}>
-          <li><i className={styles.estimation} /> Estimation</li>
-          <li><i className={styles.validation} /> Validation</li>
-          <li><i className={styles.test} /> Testing</li>
-        </ul>
+        {quietBands ? <p>Faint bands mark estimation, validation, and testing.</p> : (
+          <ul className={styles.key}>
+            <li><i className={styles.estimation} /> Estimation</li>
+            <li><i className={styles.validation} /> Validation</li>
+            <li><i className={styles.test} /> Testing</li>
+          </ul>
+        )}
       </div>
     </ChartErrorBoundary>
   )

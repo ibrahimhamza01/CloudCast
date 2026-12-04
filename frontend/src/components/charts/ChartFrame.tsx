@@ -1,4 +1,4 @@
-import { Component, type ReactNode, useEffect, useRef, useState } from 'react'
+import { Component, type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
 import { Maximize2, Minimize2 } from 'lucide-react'
 
 import { ErrorState } from '../ui/ErrorState.tsx'
@@ -8,9 +8,10 @@ import styles from './ChartFrame.module.css'
 type ChartFrameProps = {
   toolbar?: ReactNode
   children: ReactNode
+  height?: number
 }
 
-export function ChartFrame({ toolbar, children }: ChartFrameProps) {
+export function ChartFrame({ toolbar, children, height }: ChartFrameProps) {
   const frameRef = useRef<HTMLDivElement>(null)
   const [expanded, setExpanded] = useState(false)
 
@@ -31,7 +32,11 @@ export function ChartFrame({ toolbar, children }: ChartFrameProps) {
   }
 
   return (
-    <div ref={frameRef} className={styles.frame}>
+    <div
+      ref={frameRef}
+      className={styles.frame}
+      style={height ? ({ '--plot-height': `${height}px` } as CSSProperties) : undefined}
+    >
       <div className={styles.toolbar}>
         <div className={styles.controls}>{toolbar}</div>
         <IconButton label={expanded ? 'Exit fullscreen' : 'Enter fullscreen'} onClick={() => void toggleFullscreen()}>

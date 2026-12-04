@@ -6,21 +6,23 @@ const Plot = createPlotlyComponent(Plotly)
 type CloudChartProps = {
   data: object[]
   layout: object
-  revision?: number
+  revision?: string | number
+  scrollZoom?: boolean
 }
 
-export function CloudChart({ data, layout, revision }: CloudChartProps) {
+export function CloudChart({ data, layout, revision, scrollZoom = true }: CloudChartProps) {
   return (
     <Plot
+      key={typeof revision === 'string' ? revision : undefined}
       data={data}
       layout={layout}
-      revision={revision}
+      revision={typeof revision === 'number' ? revision : undefined}
       config={{
         displayModeBar: false,
         displaylogo: false,
         responsive: true,
-        scrollZoom: true,
-        doubleClick: 'reset',
+        scrollZoom,
+        doubleClick: scrollZoom ? 'reset' : false,
       }}
       useResizeHandler
       style={{ width: '100%', height: '100%' }}

@@ -1,6 +1,6 @@
 .metric {
   min-width: 0;
-  padding: var(--space-4);
+  padding: var(--space-3) var(--space-4);
 }
 
 .metric h2 {
@@ -10,12 +10,22 @@
 }
 
 .value {
-  margin-top: var(--space-2);
-  font-size: var(--text-2xl);
+  margin-top: var(--space-1);
+  font-size: 22px;
   font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
   line-height: var(--leading-tight);
+}
+
+.exact {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  border-bottom: var(--border-width) dotted var(--border-strong);
+  background: none;
+  text-align: left;
+  cursor: help;
 }
 
 .unit,

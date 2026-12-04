@@ -66,6 +66,17 @@ a {
   outline-offset: 2px;
 }
 
+::selection {
+  background: var(--accent-subtle);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
 p,
 h1,
 h2,

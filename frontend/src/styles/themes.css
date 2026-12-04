@@ -2,8 +2,9 @@
   color-scheme: dark;
 
   --bg: #111113;
-  --surface: #18181b;
-  --surface-secondary: #202024;
+  --surface: #19191c;
+  --surface-secondary: #232328;
+  --surface-raised: #1c1c21;
   --text: #f4f4f5;
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
@@ -25,10 +26,14 @@
   --chart-2: #f4f4f5;
   --chart-3: #a1a1aa;
   --chart-4: #fbbf24;
+  --chart-observed: #b4b4bc;
+  --chart-wash: rgb(96 165 250 / 20%);
+  --chart-origin: #71717a;
   --partition-estimation: #1f1f23;
   --partition-validation: #1c2432;
   --partition-test: #241e1a;
   --partition-opacity: 0.38;
   --overlay: rgb(0 0 0 / 55%);
   --focus: #60a5fa;
+  --shadow-menu: 0 16px 40px rgb(0 0 0 / 45%), 0 0 0 1px rgb(255 255 255 / 6%);
 }

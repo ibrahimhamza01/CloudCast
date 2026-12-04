@@ -4,6 +4,11 @@ export type ChartPalette = {
   muted: string
   grid: string
   series: string[]
+  observed: string
+  forecast: string
+  wash: string
+  origin: string
+  canvas: string
   partitionOpacity: number
   partitions: {
     estimation: string
@@ -21,6 +26,11 @@ export function readChartPalette(): ChartPalette {
     muted: pick('--text-secondary'),
     grid: pick('--border'),
     series: [pick('--chart-1'), pick('--chart-2'), pick('--chart-3'), pick('--chart-4')],
+    observed: pick('--chart-observed'),
+    forecast: pick('--chart-1'),
+    wash: pick('--chart-wash'),
+    origin: pick('--chart-origin'),
+    canvas: pick('--bg'),
     partitionOpacity: Number(pick('--partition-opacity')) || 0.72,
     partitions: {
       estimation: pick('--partition-estimation'),

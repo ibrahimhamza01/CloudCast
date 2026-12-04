@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom'
 
 import styles from './Button.module.css'
 
-type Variant = 'primary' | 'secondary' | 'ghost'
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost'
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: Variant
+  variant?: ButtonVariant
 }
 
 export function Button({ variant = 'secondary', className, type = 'button', ...props }: ButtonProps) {
@@ -16,12 +16,20 @@ export function Button({ variant = 'secondary', className, type = 'button', ...p
 type ButtonLinkProps = {
   to: string
   children: ReactNode
-  variant?: Variant
+  variant?: ButtonVariant
 }
 
 export function ButtonLink({ to, children, variant = 'primary' }: ButtonLinkProps) {
   return (
     <Link to={to} className={[styles.button, styles[variant]].join(' ')}>
+      {children}
+    </Link>
+  )
+}
+
+export function TextLink({ to, children }: { to: string; children: ReactNode }) {
+  return (
+    <Link to={to} className={styles.textLink}>
       {children}
     </Link>
   )

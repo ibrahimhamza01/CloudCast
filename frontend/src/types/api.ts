@@ -201,3 +201,35 @@ export type ReadinessResponse = {
   ready: boolean
   problems: string[]
 }
+
+export type ForecastPoint = {
+  lead: number
+  target: IsoTimestamp
+  prediction: number
+  actual: number | null
+  error: number | null
+}
+
+export type ForecastResponse = {
+  model: string
+  scale: string
+  unit: string
+  origin: IsoTimestamp
+  horizon: number
+  fit_through: IsoTimestamp
+  parameter_set: string
+  coefficients: { theta1: number; Phi1: number }
+  seasonal_period: number
+  published_evaluation_horizon: boolean
+  actual_availability: {
+    status: string
+    observed_targets: number
+    unobserved_targets: number
+  }
+  forecast_label: string
+  single_origin_path: boolean
+  rolling_backtest: boolean
+  live_telemetry: boolean
+  error_convention: string
+  points: ForecastPoint[]
+}

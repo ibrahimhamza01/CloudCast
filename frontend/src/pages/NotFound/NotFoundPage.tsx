@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom'
-
+import { TextLink } from '../../components/ui/Button.tsx'
 import { PageHeader } from '../../components/ui/PageHeader.tsx'
 import styles from './NotFound.module.css'
 
@@ -8,7 +7,7 @@ export function NotFoundPage() {
     <>
       <PageHeader title="Page not found" subtitle="No page is registered at this address." />
       <p className={styles.back}>
-        <Link to="/">Return to workload overview</Link>
+        <TextLink to="/">Back to Home</TextLink>
       </p>
     </>
   )
