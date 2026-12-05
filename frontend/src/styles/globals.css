@@ -64,6 +64,8 @@ a {
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
+  scroll-margin-top: calc(var(--header-height) + 12px);
+  scroll-margin-bottom: 12px;
 }
 
 ::selection {

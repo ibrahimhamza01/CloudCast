@@ -239,7 +239,6 @@ export function ForecastPreview() {
           </details>
           <p className={styles.later}>
             <TextLink to="/forecast">Open the forecasting workspace</TextLink>
-            <span>Not built in this phase.</span>
           </p>
         </>
       ) : null}

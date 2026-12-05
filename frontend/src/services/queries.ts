@@ -2,11 +2,14 @@ import { useQuery } from '@tanstack/react-query'
 
 import { getJson, postJson } from './api.ts'
 import type {
+  ComparisonResponse,
   DatasetResponse,
   ForecastResponse,
   ForecastStateResponse,
   OverviewResponse,
+  PublishedForecastResponse,
   ReadinessResponse,
+  ReplayCatalogResponse,
   ReplayResponse,
   SeriesResponse,
 } from '../types/api.ts'
@@ -92,6 +95,83 @@ export function useForecastState() {
   return useQuery({
     queryKey: ['forecast-state'],
     queryFn: ({ signal }) => getJson<ForecastStateResponse>('/api/forecast/state', signal),
+  })
+}
+
+export type ForecastRequest = {
+  origin: string
+  horizon: number
+  parameter_set: 'operational' | 'validation'
+}
+
+export function useForecastResult(request: ForecastRequest | null) {
+  return useQuery({
+    queryKey: ['forecast', 'run', request?.origin, request?.horizon, request?.parameter_set],
+    enabled: request !== null,
+    queryFn: ({ signal }) => postJson<ForecastResponse>('/api/forecast', request, signal),
+  })
+}
+
+export function useHistoryWindow(start: string | null, end: string | null) {
+  return useQuery({
+    queryKey: ['series', 'window', start, end, 'total_generated_tokens'],
+    enabled: Boolean(start && end),
+    queryFn: ({ signal }) => {
+      const params = new URLSearchParams({
+        start: start ?? '',
+        end: end ?? '',
+        columns: 'total_generated_tokens',
+      })
+      return getJson<SeriesResponse>(`/api/series?${params}`, signal)
+    },
+  })
+}
+
+export function usePublishedForecast(enabled: boolean) {
+  return useQuery({
+    queryKey: ['forecast', 'published'],
+    enabled,
+    queryFn: ({ signal }) => getJson<PublishedForecastResponse>('/api/forecast/published', signal),
+  })
+}
+
+export function useComparison(protocol: string | null, horizon: number | null) {
+  return useQuery({
+    queryKey: ['comparison', protocol, horizon],
+    enabled: Boolean(protocol) && horizon !== null,
+    queryFn: ({ signal }) => {
+      const params = new URLSearchParams({
+        protocol: protocol ?? '',
+        horizon: String(horizon),
+      })
+      return getJson<ComparisonResponse>(`/api/comparison?${params}`, signal)
+    },
+  })
+}
+
+export function useReplayCatalog() {
+  return useQuery({
+    queryKey: ['replay-catalog'],
+    staleTime: 10 * 60 * 1000,
+    queryFn: ({ signal }) => getJson<ReplayCatalogResponse>('/api/forecast/replay/catalog', signal),
+  })
+}
+
+export function useReplayRecords(
+  selection: { split: string; horizon: number; model: string; scale: string } | null,
+) {
+  return useQuery({
+    queryKey: ['replay', 'records', selection],
+    enabled: selection !== null,
+    queryFn: ({ signal }) => {
+      const params = new URLSearchParams({
+        split: selection?.split ?? '',
+        horizon: String(selection?.horizon ?? ''),
+        model: selection?.model ?? '',
+        scale: selection?.scale ?? '',
+      })
+      return getJson<ReplayResponse>(`/api/forecast/replay?${params}`, signal)
+    },
   })
 }
 

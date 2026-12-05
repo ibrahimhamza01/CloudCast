@@ -325,3 +325,63 @@ def test_forecast_state_exposes_both_parameter_sets(client):
     assert "C:\\" not in text
     assert "ibrah" not in text
     assert "estimated_error_variance" not in text
+
+
+def test_replay_catalog_lists_only_saved_rolling_records(client):
+    response = client.get("/api/forecast/replay/catalog")
+    assert response.status_code == 200
+    body = response.get_json()
+    assert body["design"] == "rolling_origin_endpoint"
+    assert body["live_telemetry"] is False
+    assert body["fixed_origin_included"] is False
+    options = body["options"]
+    assert options
+    assert all(item["horizon"] in {1, 15, 30, 60} for item in options)
+    assert all(item["split"] in {"validation", "test"} for item in options)
+    models = {item["model"] for item in options}
+    assert "Holt-Winters" not in " ".join(models)
+    assert not any(model.startswith("OLS") for model in models)
+    test_sarima = [
+        item
+        for item in options
+        if item["split"] == "test"
+        and item["horizon"] == 15
+        and item["model"] == SELECTED_MODEL
+        and item["scale"] == "raw"
+    ]
+    assert len(test_sarima) == 1
+    assert test_sarima[0]["n"] == 1426
+    assert test_sarima[0]["selected"] is True
+    assert test_sarima[0]["protocol"] == "strict_test_rolling"
+    test_60 = next(
+        item
+        for item in options
+        if item["split"] == "test" and item["horizon"] == 60 and item["model"] == SELECTED_MODEL
+    )
+    assert test_60["n"] == 1381
+    validation_scales = {
+        item["scale"]
+        for item in options
+        if item["split"] == "validation" and item["horizon"] == 15 and item["model"] == SELECTED_MODEL
+    }
+    assert validation_scales == {"raw", "log"}
+    log_row = next(
+        item
+        for item in options
+        if item["split"] == "validation" and item["scale"] == "log" and item["model"] == SELECTED_MODEL
+    )
+    assert log_row["selected"] is False
+    assert log_row["protocol"] == "strict_validation"
+    assert sum(1 for item in options if item["split"] == "test") == 28
+    sample = client.get(
+        "/api/forecast/replay",
+        query_string={
+            "split": log_row["split"],
+            "horizon": str(log_row["horizon"]),
+            "model": log_row["model"],
+            "scale": log_row["scale"],
+        },
+    )
+    assert sample.status_code == 200
+    assert sample.get_json()["n"] == log_row["n"]
+    assert sample.get_json()["single_origin_path"] is False

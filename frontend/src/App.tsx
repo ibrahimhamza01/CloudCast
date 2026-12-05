@@ -7,7 +7,6 @@ import { LoadingState } from './components/ui/LoadingState.tsx'
 import { ThemeProvider } from './hooks/useTheme.tsx'
 import { AppLayout } from './layouts/AppLayout.tsx'
 import { DataExplorerPage } from './pages/DataExplorer/DataExplorerPage.tsx'
-import { ForecastLabPage } from './pages/ForecastLab/ForecastLabPage.tsx'
 import { MethodologyPage } from './pages/Methodology/MethodologyPage.tsx'
 import { ModelComparisonPage } from './pages/ModelComparison/ModelComparisonPage.tsx'
 import { ModelDiagnosticsPage } from './pages/ModelDiagnostics/ModelDiagnosticsPage.tsx'
@@ -16,6 +15,7 @@ import { TimeSeriesAnalysisPage } from './pages/TimeSeriesAnalysis/TimeSeriesAna
 import { queryClient } from './services/queryClient.ts'
 
 const HomePage = lazy(() => import('./pages/Home/HomePage.tsx'))
+const ForecastLabPage = lazy(() => import('./pages/ForecastLab/ForecastLabPage.tsx'))
 
 export default function App() {
   return (
@@ -33,7 +33,14 @@ export default function App() {
                     </Suspense>
                   }
                 />
-                <Route path="forecast" element={<ForecastLabPage />} />
+                <Route
+                  path="forecast"
+                  element={
+                    <Suspense fallback={<LoadingState label="Loading the forecasting workspace" />}>
+                      <ForecastLabPage />
+                    </Suspense>
+                  }
+                />
                 <Route path="data" element={<DataExplorerPage />} />
                 <Route path="analysis" element={<TimeSeriesAnalysisPage />} />
                 <Route path="models" element={<ModelComparisonPage />} />

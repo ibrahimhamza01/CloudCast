@@ -58,6 +58,7 @@ class ForecastService:
         self._operational_coefficients: dict[str, float] = {}
         self._validation_coefficients: dict[str, float] = {}
         self._coefficient_agreement: dict[str, float | bool] = {}
+        self._replay_catalog: dict[str, object] | None = None
 
     def load(self) -> None:
         """Import scripts 10 and 13 once and validate the frozen states."""
@@ -308,6 +309,65 @@ class ForecastService:
                 else "h_step_predictions/test_forecasts.csv"
             ),
             "points": points,
+        }
+
+    def replay_catalog(self) -> dict[str, object]:
+        """Models and horizons that have saved rolling-origin forecast rows.
+
+        Fixed-origin paths are excluded. Callers should use the published
+        forecast for the 1,440-step experiment.
+        """
+        self.ensure_ready()
+        if self._replay_catalog is None:
+            self._replay_catalog = self._build_replay_catalog()
+        return self._replay_catalog
+
+    def _build_replay_catalog(self) -> dict[str, object]:
+        options: list[dict[str, object]] = []
+        test = self.artifacts.get_csv("test_forecasts")
+        rolling = test.loc[test["mode"] == "rolling"]
+        if "lead" in rolling.columns:
+            rolling = rolling.loc[rolling["lead"] == rolling["horizon"]]
+        for (horizon, model), count in rolling.groupby(["horizon", "model"], sort=True).size().items():
+            options.append(
+                {
+                    "split": "test",
+                    "protocol": "strict_test_rolling",
+                    "horizon": int(horizon),
+                    "model": str(model),
+                    "scale": "raw",
+                    "n": int(count),
+                    "selected": str(model) == SELECTED_MODEL,
+                }
+            )
+        validation = self.artifacts.get_csv("validation_forecasts")
+        grouped = validation.groupby(["horizon", "model", "scale"], sort=True).size()
+        for (horizon, model, scale), count in grouped.items():
+            options.append(
+                {
+                    "split": "validation",
+                    "protocol": "strict_validation",
+                    "horizon": int(horizon),
+                    "model": str(model),
+                    "scale": str(scale),
+                    "n": int(count),
+                    "selected": str(model) == SELECTED_MODEL and str(scale) == "raw",
+                }
+            )
+        options.sort(
+            key=lambda item: (
+                str(item["split"]),
+                int(item["horizon"]),
+                0 if item["selected"] else 1,
+                str(item["scale"]),
+                str(item["model"]),
+            )
+        )
+        return {
+            "design": "rolling_origin_endpoint",
+            "live_telemetry": False,
+            "fixed_origin_included": False,
+            "options": options,
         }
 
     def _payload(

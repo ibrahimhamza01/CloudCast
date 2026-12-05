@@ -103,7 +103,7 @@ SPECS: tuple[ArtifactSpec, ...] = (
             "actual",
             "prediction",
         ),
-        used_by=("GET /api/forecast/replay",),
+        used_by=("GET /api/forecast/replay", "GET /api/forecast/replay/catalog"),
     ),
     ArtifactSpec(
         "validation_metrics",
@@ -136,7 +136,7 @@ SPECS: tuple[ArtifactSpec, ...] = (
             "actual",
             "prediction",
         ),
-        used_by=("GET /api/forecast/replay",),
+        used_by=("GET /api/forecast/replay", "GET /api/forecast/replay/catalog"),
     ),
     ArtifactSpec(
         "test_metrics",

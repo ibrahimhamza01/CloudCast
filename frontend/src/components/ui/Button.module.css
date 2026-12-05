@@ -8,7 +8,7 @@
   border: var(--border-width) solid transparent;
   border-radius: var(--radius-control);
   background: transparent;
-  font-size: var(--text-sm);
+  font-size: var(--text-md);
   font-weight: var(--weight-medium);
   letter-spacing: -0.011em;
   line-height: 1;

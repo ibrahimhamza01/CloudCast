@@ -49,6 +49,12 @@ def published():
     return json_response(services().forecast.published())
 
 
+@bp.get("/forecast/replay/catalog")
+def replay_catalog():
+    """Rolling-origin models and horizons present in the saved forecast tables."""
+    return json_response(services().forecast.replay_catalog())
+
+
 @bp.get("/forecast/replay")
 def replay():
     """Official rolling-origin endpoints. This is not a single multi-step path."""

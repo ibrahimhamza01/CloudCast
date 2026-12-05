@@ -167,6 +167,23 @@ export type ForecastStateResponse = {
   published_evaluation_horizons: number[]
   error_convention: string
   single_origin_path_is_not_a_rolling_backtest: boolean
+  specification: {
+    p: number
+    d: number
+    q: number
+    P: number
+    D: number
+    Q: number
+    s: number
+  }
+  equation: {
+    difference: string
+    level_forecast: string
+    innovations: string
+  }
+  drift: boolean
+  clipping: boolean
+  log_bias_correction: boolean
   parameter_sets: {
     operational: ParameterSet
     validation: ParameterSet
@@ -232,4 +249,64 @@ export type ForecastResponse = {
   live_telemetry: boolean
   error_convention: string
   points: ForecastPoint[]
+}
+
+export type PublishedForecastResponse = ForecastResponse & {
+  source: string
+  predictions_recomputed: boolean
+}
+
+export type ComparisonMetrics = {
+  MAE: number | null
+  MSE: number | null
+  RMSE: number | null
+  sMAPE: number | null
+  Bias: number | null
+  error_variance: number | null
+  negative_predictions: number | null
+}
+
+export type ComparisonRow = {
+  model: string
+  display_name: string
+  family: string
+  scale: string
+  scale_inferred: boolean
+  split: string
+  protocol: string
+  horizon: number
+  n: number | null
+  metrics: ComparisonMetrics
+  selected: boolean
+  source: string
+  details: Record<string, unknown>
+}
+
+export type ComparisonResponse = {
+  protocol: string
+  horizon: number
+  ranked: boolean
+  selection_horizon: number
+  selection_model: string
+  selection_scale: string
+  note: string
+  unavailable_sources: string[]
+  rows: ComparisonRow[]
+}
+
+export type ReplayCatalogOption = {
+  split: 'test' | 'validation'
+  protocol: string
+  horizon: number
+  model: string
+  scale: string
+  n: number
+  selected: boolean
+}
+
+export type ReplayCatalogResponse = {
+  design: string
+  live_telemetry: boolean
+  fixed_origin_included: boolean
+  options: ReplayCatalogOption[]
 }
