@@ -51,6 +51,16 @@ export type DatasetResponse = {
     content_sha256: string
     metadata_sha256_matches?: boolean
   }
+  statistics: Record<string, {
+    count: number
+    mean: number
+    std: number
+    min: number
+    p25: number
+    p50: number
+    p75: number
+    max: number
+  }>
   target: {
     name: string
     unit: string
@@ -143,6 +153,58 @@ export type SeriesResponse = {
     stride: number
   }
   observations: SeriesPoint[]
+}
+
+export type WorkloadVariable =
+  | 'code_request_count'
+  | 'conversation_request_count'
+  | 'code_context_tokens'
+  | 'conversation_context_tokens'
+  | 'code_generated_tokens'
+  | 'conversation_generated_tokens'
+  | 'total_request_count'
+  | 'total_context_tokens'
+  | 'total_generated_tokens'
+  | 'total_tokens'
+
+export type WorkloadRecord = { minute: IsoTimestamp } & Record<WorkloadVariable, number>
+
+export type WorkloadSeriesResponse = Omit<SeriesResponse, 'observations'> & {
+  observations: WorkloadRecord[]
+}
+
+export type WindowStatistics = {
+  count: number
+  mean: number | null
+  std: number | null
+  variance: number | null
+  min: number | null
+  p25: number | null
+  p50: number | null
+  p75: number | null
+  max: number | null
+  iqr: number | null
+  range: number | null
+  sum: number | null
+  cv: number | null
+}
+
+export type DatasetStatisticsResponse = {
+  timezone: string
+  sample: {
+    kind: 'full_dataset' | 'filtered'
+    start: IsoTimestamp | null
+    end: IsoTimestamp | null
+    observations: number
+    dataset_observations: number
+  }
+  conventions: Record<string, string>
+  statistics: Record<WorkloadVariable, WindowStatistics>
+  correlation: {
+    method: string
+    columns: WorkloadVariable[]
+    matrix: Array<Array<number | null>>
+  }
 }
 
 export type ParameterSet = {

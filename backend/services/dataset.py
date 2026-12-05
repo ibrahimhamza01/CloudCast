@@ -253,6 +253,63 @@ class DatasetService:
             "observations": observations,
         }
 
+    def statistics(self, start: pd.Timestamp | None, end: pd.Timestamp | None) -> dict[str, object]:
+        """Descriptive statistics and Pearson correlations for one UTC window.
+
+        Conventions follow scripts/02_describe_dataset.py: pandas sample standard
+        deviation (n - 1), linear-interpolation quantiles, and pairwise Pearson
+        correlation on the complete observations in the window.
+        """
+        self._ensure_ready()
+        minutes = self.frame["minute"]
+        first = pd.Timestamp(minutes.iloc[0])
+        last = pd.Timestamp(minutes.iloc[-1])
+        lower = first if start is None else start
+        upper = last if end is None else end
+        if lower > upper:
+            raise ApiError("start must be at or before end.", code="invalid_timestamp")
+        if lower < first or upper > last:
+            raise ApiError(
+                "The requested window is outside the recorded range.",
+                code="out_of_range",
+                details={"start": iso_utc(first), "end": iso_utc(last)},
+            )
+        mask = (minutes >= lower) & (minutes <= upper)
+        selected = self.frame.loc[mask, list(WORKLOAD_COLUMNS)].astype(np.float64)
+        count = int(len(selected))
+        correlation = selected.corr(method="pearson") if count else None
+        matrix = [
+            [
+                _finite(correlation.iloc[row, col]) if correlation is not None else None
+                for col in range(len(WORKLOAD_COLUMNS))
+            ]
+            for row in range(len(WORKLOAD_COLUMNS))
+        ]
+        return {
+            "timezone": "UTC",
+            "sample": {
+                "kind": "full_dataset" if count == len(self.frame) else "filtered",
+                "start": iso_utc(minutes[mask].iloc[0]) if count else None,
+                "end": iso_utc(minutes[mask].iloc[-1]) if count else None,
+                "observations": count,
+                "dataset_observations": int(len(self.frame)),
+            },
+            "conventions": {
+                "standard_deviation": "sample, n - 1 denominator",
+                "variance": "sample, n - 1 denominator",
+                "quantiles": "linear interpolation between order statistics",
+                "correlation": "Pearson, same-minute values",
+            },
+            "statistics": {
+                name: _window_statistics(selected[name]) for name in WORKLOAD_COLUMNS
+            },
+            "correlation": {
+                "method": "pearson",
+                "columns": list(WORKLOAD_COLUMNS),
+                "matrix": matrix,
+            },
+        }
+
     def _ensure_ready(self) -> None:
         if not self.ready:
             raise ApiError(
@@ -348,6 +405,44 @@ def _safe_metadata(path: Path | None) -> dict | None:
     if not isinstance(payload, dict):
         return None
     return {key: payload[key] for key in _METADATA_ALLOWLIST if key in payload}
+
+
+def _finite(value: object) -> float | None:
+    number = float(value)  # type: ignore[arg-type]
+    return number if math.isfinite(number) else None
+
+
+def _window_statistics(values: pd.Series) -> dict[str, float | int | None]:
+    """Undefined statistics are None: location needs one value, dispersion two."""
+    count = int(values.count())
+    if count == 0:
+        return {
+            "count": 0, "mean": None, "std": None, "variance": None, "min": None,
+            "p25": None, "p50": None, "p75": None, "max": None, "iqr": None,
+            "range": None, "sum": None, "cv": None,
+        }
+    mean = _finite(values.mean())
+    std = _finite(values.std(ddof=1)) if count > 1 else None
+    variance = _finite(values.var(ddof=1)) if count > 1 else None
+    p25 = _finite(values.quantile(0.25))
+    p75 = _finite(values.quantile(0.75))
+    minimum = _finite(values.min())
+    maximum = _finite(values.max())
+    return {
+        "count": count,
+        "mean": mean,
+        "std": std,
+        "variance": variance,
+        "min": minimum,
+        "p25": p25,
+        "p50": _finite(values.quantile(0.50)),
+        "p75": p75,
+        "max": maximum,
+        "iqr": None if p25 is None or p75 is None else p75 - p25,
+        "range": None if minimum is None or maximum is None else maximum - minimum,
+        "sum": _finite(values.sum()),
+        "cv": None if std is None or not mean else std / mean,
+    }
 
 
 def _role(name: str) -> str:

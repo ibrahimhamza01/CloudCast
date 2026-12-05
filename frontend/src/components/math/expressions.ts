@@ -11,3 +11,5 @@ export const innovationEquation = String.raw`\begin{aligned}e_{t}&=\Delta y_{t}-
 export const seasonalNaiveEquation = String.raw`\hat{y}_{T+h}=y_{T+h-1440}`
 
 export const naiveEquation = String.raw`\hat{y}_{T+h}=y_{T}`
+
+export const workloadIdentities = String.raw`\begin{aligned}R_{t}&=R^{\text{conv}}_{t}+R^{\text{code}}_{t}\\C_{t}&=C^{\text{conv}}_{t}+C^{\text{code}}_{t}\\G_{t}&=G^{\text{conv}}_{t}+G^{\text{code}}_{t}\\T_{t}&=C_{t}+G_{t}\end{aligned}`

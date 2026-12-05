@@ -26,7 +26,12 @@
   --chart-2: #18181b;
   --chart-3: #71717a;
   --chart-4: #b45309;
+  --chart-5: #0f766e;
   --chart-observed: #6d6d76;
+  --scale-low: #f4f4f5;
+  --scale-high: #1e40af;
+  --scale-negative: #b45309;
+  --scale-ink-strong: #ffffff;
   --chart-wash: rgb(37 99 235 / 14%);
   --chart-origin: #a1a1aa;
   --partition-estimation: #f4f4f5;

@@ -1,9 +1,8 @@
-import { Download, Hand, RotateCcw, ZoomIn } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 
 import { ChartErrorBoundary, ChartFrame } from '../../components/charts/ChartFrame.tsx'
+import { ChartTools, type DragMode } from '../../components/charts/ChartTools.tsx'
 import { CloudChart } from '../../components/charts/CloudChart.tsx'
-import { Button } from '../../components/ui/Button.tsx'
 import { useChartTheme } from '../../hooks/useChartTheme.ts'
 import { baseLayout } from '../../styles/charts.ts'
 import { downloadCsv } from '../../utils/csv.ts'
@@ -39,102 +38,11 @@ type AnalyticalChartProps = {
   emptyLabel: string
 }
 
-type DragMode = 'zoom' | 'pan'
-
 function tickFormat(start: string, end: string): string {
   const span = Date.parse(end) - Date.parse(start)
   if (!Number.isFinite(span) || span <= 6 * 60 * 60 * 1000) return '%H:%M'
   if (span <= 36 * 60 * 60 * 1000) return '%d %b %H:%M'
   return '%d %b'
-}
-
-function ChartTools({
-  dragmode,
-  onDragmode,
-  onReset,
-  onExport,
-  exportDisabled,
-}: {
-  dragmode: DragMode
-  onDragmode: (mode: DragMode) => void
-  onReset: () => void
-  onExport: () => void
-  exportDisabled: boolean
-}) {
-  const [open, setOpen] = useState(false)
-  const rootRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (!open) return
-    const menu = rootRef.current?.querySelector<HTMLElement>('[role="menu"] button')
-    menu?.focus()
-    function onPointer(event: PointerEvent) {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
-    }
-    function onKey(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        setOpen(false)
-        rootRef.current?.querySelector<HTMLButtonElement>('button')?.focus()
-      }
-    }
-    document.addEventListener('pointerdown', onPointer)
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('pointerdown', onPointer)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [open])
-
-  return (
-    <div className={styles.tools} ref={rootRef}>
-      <Button aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
-        Tools
-      </Button>
-      {open ? (
-        <div role="menu" className={styles.toolsMenu} aria-label="Chart tools">
-          <button
-            type="button"
-            role="menuitemcheckbox"
-            aria-checked={dragmode === 'zoom'}
-            onClick={() => {
-              onDragmode('zoom')
-              setOpen(false)
-            }}
-          >
-            <ZoomIn size={15} strokeWidth={1.75} aria-hidden="true" />
-            Zoom
-          </button>
-          <button
-            type="button"
-            role="menuitemcheckbox"
-            aria-checked={dragmode === 'pan'}
-            onClick={() => {
-              onDragmode('pan')
-              setOpen(false)
-            }}
-          >
-            <Hand size={15} strokeWidth={1.75} aria-hidden="true" />
-            Pan
-          </button>
-          <button
-            type="button"
-            role="menuitem"
-            onClick={() => {
-              onReset()
-              setOpen(false)
-            }}
-          >
-            <RotateCcw size={15} strokeWidth={1.75} aria-hidden="true" />
-            Reset view
-          </button>
-          <button type="button" role="menuitem" onClick={() => { onExport(); setOpen(false) }} disabled={exportDisabled}>
-            <Download size={15} strokeWidth={1.75} aria-hidden="true" />
-            Export CSV
-          </button>
-        </div>
-      ) : null}
-    </div>
-  )
 }
 
 export function AnalyticalChart({

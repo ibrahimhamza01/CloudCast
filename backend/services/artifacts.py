@@ -46,7 +46,12 @@ SPECS: tuple[ArtifactSpec, ...] = (
             "total_generated_tokens",
             "total_tokens",
         ),
-        used_by=("GET /api/dataset", "GET /api/series", "POST /api/forecast"),
+        used_by=(
+            "GET /api/dataset",
+            "GET /api/dataset/statistics",
+            "GET /api/series",
+            "POST /api/forecast",
+        ),
     ),
     ArtifactSpec(
         "forecast_state",

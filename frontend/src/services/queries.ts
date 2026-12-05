@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { getJson, postJson } from './api.ts'
+import { ApiError, getJson, postJson } from './api.ts'
 import type {
   ComparisonResponse,
   DatasetResponse,
+  DatasetStatisticsResponse,
   ForecastResponse,
   ForecastStateResponse,
   OverviewResponse,
@@ -12,6 +13,8 @@ import type {
   ReplayCatalogResponse,
   ReplayResponse,
   SeriesResponse,
+  WorkloadSeriesResponse,
+  WorkloadVariable,
 } from '../types/api.ts'
 
 // Midday on the held-out test day, fixed before the path was inspected.
@@ -55,6 +58,47 @@ export function useSeries() {
     queryFn: ({ signal }) => {
       const params = new URLSearchParams({ columns: SERIES_COLUMNS })
       return getJson<SeriesResponse>(`/api/series?${params}`, signal)
+    },
+  })
+}
+
+export const WORKLOAD_VARIABLES: WorkloadVariable[] = [
+  'code_request_count',
+  'conversation_request_count',
+  'code_context_tokens',
+  'conversation_context_tokens',
+  'code_generated_tokens',
+  'conversation_generated_tokens',
+  'total_request_count',
+  'total_context_tokens',
+  'total_generated_tokens',
+  'total_tokens',
+]
+
+/** Every processed minute and all ten variables, at full resolution. */
+export function useWorkloadRecords() {
+  return useQuery({
+    queryKey: ['series', 'all-variables'],
+    staleTime: Infinity,
+    queryFn: async ({ signal }) => {
+      const params = new URLSearchParams({ columns: WORKLOAD_VARIABLES.join(',') })
+      const body = await getJson<WorkloadSeriesResponse>(`/api/series?${params}`, signal)
+      if (body.resolution.method !== 'full_resolution' || body.resolution.observations_returned !== body.resolution.observations_available) {
+        throw new ApiError('The workload series was not returned at full resolution.', 200, 'invalid_response')
+      }
+      return body
+    },
+  })
+}
+
+export function useDatasetStatistics(start: string | null, end: string | null) {
+  return useQuery({
+    queryKey: ['dataset-statistics', start, end],
+    enabled: Boolean(start && end),
+    staleTime: Infinity,
+    queryFn: ({ signal }) => {
+      const params = new URLSearchParams({ start: start ?? '', end: end ?? '' })
+      return getJson<DatasetStatisticsResponse>(`/api/dataset/statistics?${params}`, signal)
     },
   })
 }

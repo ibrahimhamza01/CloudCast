@@ -142,8 +142,7 @@ function DatasetSection() {
             hardware requirement.
           </p>
           <p className={styles.later}>
-            <TextLink to="/data">Open Data Explorer</TextLink>
-            <span>Not built in this phase.</span>
+            <TextLink to="/data">Explore the recorded data</TextLink>
           </p>
         </div>
         <div>

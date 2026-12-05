@@ -15,6 +15,16 @@ def dataset():
     return json_response(services().dataset.summary())
 
 
+@bp.get("/dataset/statistics")
+def dataset_statistics():
+    """Descriptive statistics and Pearson correlations for a UTC window."""
+    start_text = request.args.get("start")
+    end_text = request.args.get("end")
+    start = parse_timestamp(start_text, "start") if start_text else None
+    end = parse_timestamp(end_text, "end") if end_text else None
+    return json_response(services().dataset.statistics(start, end))
+
+
 @bp.get("/series")
 def series():
     """Full-resolution workload rows, with optional visualization downsampling."""

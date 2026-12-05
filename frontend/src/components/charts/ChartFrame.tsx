@@ -39,7 +39,7 @@ export function ChartFrame({ toolbar, children, height }: ChartFrameProps) {
     >
       <div className={styles.toolbar}>
         <div className={styles.controls}>{toolbar}</div>
-        <IconButton label={expanded ? 'Exit fullscreen' : 'Enter fullscreen'} onClick={() => void toggleFullscreen()}>
+        <IconButton label={expanded ? 'Exit fullscreen' : 'Enter fullscreen'} onClick={() => void toggleFullscreen().catch(() => undefined)}>
           {expanded ? <Minimize2 size={16} strokeWidth={1.75} /> : <Maximize2 size={16} strokeWidth={1.75} />}
         </IconButton>
       </div>

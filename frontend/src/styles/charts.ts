@@ -25,7 +25,7 @@ export function readChartPalette(): ChartPalette {
     text: pick('--text'),
     muted: pick('--text-secondary'),
     grid: pick('--border'),
-    series: [pick('--chart-1'), pick('--chart-2'), pick('--chart-3'), pick('--chart-4')],
+    series: [pick('--chart-1'), pick('--chart-2'), pick('--chart-3'), pick('--chart-4'), pick('--chart-5')],
     observed: pick('--chart-observed'),
     forecast: pick('--chart-1'),
     wash: pick('--chart-wash'),
