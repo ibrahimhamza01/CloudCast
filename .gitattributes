@@ -1,0 +1,8 @@
+# Keep the saved data, metadata, and research outputs byte-identical to the release manifest.
+/data/processed/azure_llm_one_minute.csv -text
+/data/processed/azure_llm_one_minute_metadata.json -text
+/data/ATTRIBUTION.md text eol=lf
+/frontend/public/documents/CloudCast-Final-Report.pdf -text
+/outputs/** -text
+/scripts/10_lm_estimation.py text eol=lf
+/scripts/13_forecast_function.py text eol=lf

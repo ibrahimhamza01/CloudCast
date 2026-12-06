@@ -1,0 +1,119 @@
+scale,model,variant,parameter_i,parameter_j,covariance
+raw,"ARIMA(0,1,1)",original,theta1,theta1,0.0001105038552869
+raw,"ARIMA(1,1,1)",original,phi1,phi1,0.0004183237855985
+raw,"ARIMA(1,1,1)",original,phi1,theta1,-0.0001701565024833
+raw,"ARIMA(1,1,1)",original,theta1,phi1,-0.0001701565024833
+raw,"ARIMA(1,1,1)",original,theta1,theta1,0.0001537452213747
+raw,"SARIMA(0,1,1)(1,0,0)[1440]",original,theta1,theta1,0.0001694753274193
+raw,"SARIMA(0,1,1)(1,0,0)[1440]",original,theta1,Phi1,-4.840050324536459e-06
+raw,"SARIMA(0,1,1)(1,0,0)[1440]",original,Phi1,theta1,-4.840050324536461e-06
+raw,"SARIMA(0,1,1)(1,0,0)[1440]",original,Phi1,Phi1,0.0004408136431136
+raw,"SARIMA(0,1,1)(0,1,1)[1440]",original,theta1,theta1,0.0003325381342082
+raw,"SARIMA(0,1,1)(0,1,1)[1440]",original,theta1,Theta1,-2.21463319852653e-05
+raw,"SARIMA(0,1,1)(0,1,1)[1440]",original,Theta1,theta1,-2.214633198526529e-05
+raw,"SARIMA(0,1,1)(0,1,1)[1440]",original,Theta1,Theta1,0.0006635413584095
+raw,"ARIMA(0,1,1)",seasonal pair cancellation trial,theta1,theta1,0.00034690925266799125
+log,"ARIMA(0,1,1)",original,theta1,theta1,0.0001048347831436
+log,"ARIMA(1,1,1)",original,phi1,phi1,0.0004039651310855
+log,"ARIMA(1,1,1)",original,phi1,theta1,-0.0001573795341332
+log,"ARIMA(1,1,1)",original,theta1,phi1,-0.0001573795341332
+log,"ARIMA(1,1,1)",original,theta1,theta1,0.0001428322802787
+log,"SARIMA(0,1,1)(1,0,0)[1440]",original,theta1,theta1,0.0001683360526048
+log,"SARIMA(0,1,1)(1,0,0)[1440]",original,theta1,Phi1,-3.048786841037689e-06
+log,"SARIMA(0,1,1)(1,0,0)[1440]",original,Phi1,theta1,-3.0487868410376887e-06
+log,"SARIMA(0,1,1)(1,0,0)[1440]",original,Phi1,Phi1,0.0002347897677492
+log,"SARIMA(0,1,1)(0,1,1)[1440]",original,theta1,theta1,0.0002963253015373
+log,"SARIMA(0,1,1)(0,1,1)[1440]",original,theta1,Theta1,-8.272019460543106e-06
+log,"SARIMA(0,1,1)(0,1,1)[1440]",original,Theta1,theta1,-8.27201946054311e-06
+log,"SARIMA(0,1,1)(0,1,1)[1440]",original,Theta1,Theta1,0.000412346929014
+log,"ARIMA(0,1,1)",seasonal pair cancellation trial,theta1,theta1,0.00034250242772344657
+raw,"BJ(0,0,0,5,1)",original,b0,b0,4.5826495463325456e-05
+raw,"BJ(0,0,0,5,1)",original,b0,c1,-4.726575356834954e-06
+raw,"BJ(0,0,0,5,1)",original,b0,d1,-3.827054133798156e-06
+raw,"BJ(0,0,0,5,1)",original,b0,d2,-2.1708820431705e-06
+raw,"BJ(0,0,0,5,1)",original,b0,d3,-4.246074770405214e-06
+raw,"BJ(0,0,0,5,1)",original,b0,d4,-2.748850847691816e-06
+raw,"BJ(0,0,0,5,1)",original,b0,d5,6.222864799320626e-07
+raw,"BJ(0,0,0,5,1)",original,c1,b0,-4.726575356834956e-06
+raw,"BJ(0,0,0,5,1)",original,c1,c1,0.0001062252867921
+raw,"BJ(0,0,0,5,1)",original,c1,d1,0.0001020621875547
+raw,"BJ(0,0,0,5,1)",original,c1,d2,8.249734376991463e-05
+raw,"BJ(0,0,0,5,1)",original,c1,d3,7.588041265230284e-05
+raw,"BJ(0,0,0,5,1)",original,c1,d4,6.664705223772866e-05
+raw,"BJ(0,0,0,5,1)",original,c1,d5,6.590020000587932e-05
+raw,"BJ(0,0,0,5,1)",original,d1,b0,-3.827054133798155e-06
+raw,"BJ(0,0,0,5,1)",original,d1,c1,0.0001020621875547
+raw,"BJ(0,0,0,5,1)",original,d1,d1,0.0003357353186127
+raw,"BJ(0,0,0,5,1)",original,d1,d2,5.5162511113838446e-05
+raw,"BJ(0,0,0,5,1)",original,d1,d3,7.071376038876867e-05
+raw,"BJ(0,0,0,5,1)",original,d1,d4,5.752669204490369e-05
+raw,"BJ(0,0,0,5,1)",original,d1,d5,6.237470754662846e-05
+raw,"BJ(0,0,0,5,1)",original,d2,b0,-2.1708820431705e-06
+raw,"BJ(0,0,0,5,1)",original,d2,c1,8.249734376991463e-05
+raw,"BJ(0,0,0,5,1)",original,d2,d1,5.516251111383844e-05
+raw,"BJ(0,0,0,5,1)",original,d2,d2,0.0003042633301392
+raw,"BJ(0,0,0,5,1)",original,d2,d3,3.497827241662254e-05
+raw,"BJ(0,0,0,5,1)",original,d2,d4,5.016212273965672e-05
+raw,"BJ(0,0,0,5,1)",original,d2,d5,4.480312201478827e-05
+raw,"BJ(0,0,0,5,1)",original,d3,b0,-4.246074770405214e-06
+raw,"BJ(0,0,0,5,1)",original,d3,c1,7.588041265230284e-05
+raw,"BJ(0,0,0,5,1)",original,d3,d1,7.071376038876867e-05
+raw,"BJ(0,0,0,5,1)",original,d3,d2,3.4978272416622554e-05
+raw,"BJ(0,0,0,5,1)",original,d3,d3,0.0002942090692674
+raw,"BJ(0,0,0,5,1)",original,d3,d4,2.366415019596891e-05
+raw,"BJ(0,0,0,5,1)",original,d3,d5,4.47542457134774e-05
+raw,"BJ(0,0,0,5,1)",original,d4,b0,-2.748850847691816e-06
+raw,"BJ(0,0,0,5,1)",original,d4,c1,6.664705223772864e-05
+raw,"BJ(0,0,0,5,1)",original,d4,d1,5.752669204490366e-05
+raw,"BJ(0,0,0,5,1)",original,d4,d2,5.016212273965669e-05
+raw,"BJ(0,0,0,5,1)",original,d4,d3,2.366415019596889e-05
+raw,"BJ(0,0,0,5,1)",original,d4,d4,0.0002820829021575
+raw,"BJ(0,0,0,5,1)",original,d4,d5,1.7144555449642783e-05
+raw,"BJ(0,0,0,5,1)",original,d5,b0,6.222864799320626e-07
+raw,"BJ(0,0,0,5,1)",original,d5,c1,6.590020000587932e-05
+raw,"BJ(0,0,0,5,1)",original,d5,d1,6.237470754662843e-05
+raw,"BJ(0,0,0,5,1)",original,d5,d2,4.480312201478827e-05
+raw,"BJ(0,0,0,5,1)",original,d5,d3,4.4754245713477416e-05
+raw,"BJ(0,0,0,5,1)",original,d5,d4,1.7144555449642804e-05
+raw,"BJ(0,0,0,5,1)",original,d5,d5,0.0002789322056105
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,b0,b0,5.3622573766506796e-05
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,b0,d1,-1.226250772471214e-06
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,b0,d2,-8.53076331272914e-07
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,b0,d3,-3.4274464399233883e-06
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,b0,d4,-3.6145431564578e-06
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d1,b0,-1.2262507724712143e-06
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d1,d1,0.00023477617387344832
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d1,d2,0.00015667629649898432
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d1,d3,0.00010579898544612663
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d1,d4,5.186425156017972e-05
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d2,b0,-8.530763312729142e-07
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d2,d1,0.0001566762964989843
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d2,d2,0.0003279366876023772
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d2,d3,0.00020401155753585153
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d2,d4,0.00010574784422161792
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d3,b0,-3.4274464399233883e-06
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d3,d1,0.00010579898544612666
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d3,d2,0.00020401155753585153
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d3,d3,0.00032824078773894405
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d3,d4,0.0001569442552774259
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d4,b0,-3.6145431564578e-06
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d4,d1,5.186425156017972e-05
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d4,d2,0.00010574784422161792
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d4,d3,0.00015694425527742586
+raw,"BJ(0,0,0,4,0)",noise pair cancellation trial,d4,d4,0.0002351532787462293
+raw,"BJ sparse D(1,5), C(1)",coefficient pruning trial,b0,b0,4.567355218917571e-05
+raw,"BJ sparse D(1,5), C(1)",coefficient pruning trial,b0,c1,-2.5238444416347674e-06
+raw,"BJ sparse D(1,5), C(1)",coefficient pruning trial,b0,d1,-1.8583455658959549e-06
+raw,"BJ sparse D(1,5), C(1)",coefficient pruning trial,b0,d5,1.609191365487311e-06
+raw,"BJ sparse D(1,5), C(1)",coefficient pruning trial,c1,b0,-2.5238444416347695e-06
+raw,"BJ sparse D(1,5), C(1)",coefficient pruning trial,c1,c1,6.631307901883217e-05
+raw,"BJ sparse D(1,5), C(1)",coefficient pruning trial,c1,d1,6.823063444460056e-05
+raw,"BJ sparse D(1,5), C(1)",coefficient pruning trial,c1,d5,4.618837856487301e-05
+raw,"BJ sparse D(1,5), C(1)",coefficient pruning trial,d1,b0,-1.8583455658959547e-06
+raw,"BJ sparse D(1,5), C(1)",coefficient pruning trial,d1,c1,6.823063444460056e-05
+raw,"BJ sparse D(1,5), C(1)",coefficient pruning trial,d1,d1,0.0003055035170307337
+raw,"BJ sparse D(1,5), C(1)",coefficient pruning trial,d1,d5,4.709585272592234e-05
+raw,"BJ sparse D(1,5), C(1)",coefficient pruning trial,d5,b0,1.609191365487311e-06
+raw,"BJ sparse D(1,5), C(1)",coefficient pruning trial,d5,c1,4.618837856487301e-05
+raw,"BJ sparse D(1,5), C(1)",coefficient pruning trial,d5,d1,4.709585272592236e-05
+raw,"BJ sparse D(1,5), C(1)",coefficient pruning trial,d5,d5,0.000267803185505414

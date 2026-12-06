@@ -1,0 +1,23 @@
+{
+  "family": "SARIMA",
+  "scale": "raw",
+  "spec": {
+    "p": 0,
+    "q": 1,
+    "P": 1,
+    "D": 0,
+    "Q": 0,
+    "s": 1440
+  },
+  "coefficients": [
+    -0.728970533765328,
+    0.056778922970986974
+  ],
+  "model": "SARIMA(0,1,1)(1,0,0)[1440]",
+  "fit_rows": 5760,
+  "fit_through": "2024-05-15 23:59:00+00:00",
+  "status": "step_converged",
+  "CI_reliable_local": true,
+  "estimated_error_variance": 522736369.82782096,
+  "n_effective": 4319
+}

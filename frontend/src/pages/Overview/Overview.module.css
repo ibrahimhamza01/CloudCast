@@ -1,0 +1,354 @@
+.page {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 1120px;
+}
+
+.page > header {
+  margin-bottom: 0;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.kpis > * + * {
+  border-left: var(--border-width) solid var(--border);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.chartMeta,
+.note,
+.fixed {
+  margin-top: var(--space-3);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+}
+
+.chartMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.key {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.key li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.key i,
+.partition span,
+.composition span {
+  display: block;
+}
+
+.key i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.estimation,
+.partition .estimation {
+  background: var(--partition-estimation);
+  border: var(--border-width) solid var(--border-strong);
+}
+
+.validation,
+.partition .validation {
+  background: var(--partition-validation);
+  border: var(--border-width) solid var(--border);
+}
+
+.test,
+.partition .test {
+  background: var(--partition-test);
+  border: var(--border-width) solid var(--border);
+}
+
+.partition,
+.composition {
+  display: flex;
+  height: 12px;
+  overflow: hidden;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.composition span:first-child {
+  background: var(--chart-1);
+}
+
+.composition span:last-child {
+  background: var(--chart-2);
+}
+
+.partitionList,
+.compositionList,
+.horizonList {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+
+.partitionList {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.compositionList {
+  grid-template-columns: 1fr 1fr;
+}
+
+.partitionList div,
+.compositionList div,
+.horizonList li,
+.model dl div {
+  min-width: 0;
+}
+
+.partitionList dt,
+.compositionList dt,
+.model dt {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.partitionList dd,
+.compositionList dd,
+.model dd {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.partitionList dd span,
+.compositionList dd span {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.model dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3) var(--space-4);
+  margin: var(--space-4) 0 0;
+}
+
+.spec {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.limits {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding-left: 18px;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.links a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.textButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.horizonList {
+  margin-top: var(--space-3);
+}
+
+.horizonList li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 0 var(--space-3);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.horizonList strong {
+  font-weight: var(--weight-medium);
+}
+
+.horizonList em {
+  grid-column: 2;
+  color: var(--text-secondary);
+  font-style: normal;
+  font-size: var(--text-xs);
+}
+
+.compactChart {
+  height: 280px;
+}
+
+.compactChart > div,
+.compactChart > div > div {
+  height: 100%;
+}
+
+.dateField {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.chartSlot {
+  min-height: 360px;
+}
+
+.performance {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.performance p:first-child {
+  color: var(--text);
+}
+
+.tools {
+  position: relative;
+}
+
+.toolsMenu {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + var(--space-1));
+  left: 0;
+  display: grid;
+  min-width: 168px;
+  padding: var(--space-1);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.toolsMenu button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--control-height);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.toolsMenu button:hover,
+.toolsMenu button:focus-visible {
+  background: var(--surface-secondary);
+}
+
+.toolsMenu button[aria-checked='true'] {
+  font-weight: var(--weight-medium);
+}
+
+.inlineNote {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.skeletonTitle,
+.skeletonKpis,
+.skeletonChart {
+  background: var(--surface-secondary);
+  border-radius: var(--radius-panel);
+}
+
+.skeletonTitle {
+  height: 88px;
+}
+
+.skeletonKpis {
+  height: 84px;
+}
+
+.skeletonChart {
+  height: 360px;
+}
+
+@media (max-width: 1099px) {
+  .kpis,
+  .columns,
+  .model dl,
+  .partitionList {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .kpis > * + * {
+    border-left: 0;
+  }
+
+  .kpis > * {
+    border-top: var(--border-width) solid var(--border);
+  }
+
+  .kpis > :nth-child(-n + 2) {
+    border-top: 0;
+  }
+
+  .kpis > :nth-child(even) {
+    border-left: var(--border-width) solid var(--border);
+  }
+}
+
+@media (max-width: 720px) {
+  .columns,
+  .model dl,
+  .partitionList,
+  .compositionList {
+    grid-template-columns: 1fr;
+  }
+}

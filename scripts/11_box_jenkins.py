@@ -1,7 +1,4 @@
 """CloudCast Box-Jenkins identification, LM estimation and validation.
-Run from root: python scripts/11_box_jenkins.py. Day 5 is never read.
-G=B/F, H=C/D (B is numerator polynomial, not the backshift symbol).
-All transformations and parameters estimated on Days 1-3 only.
 """
 from pathlib import Path
 import argparse, json, warnings

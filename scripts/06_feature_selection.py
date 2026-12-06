@@ -1,13 +1,4 @@
 """CloudCast feature selection, VIF/SVD/PCA diagnostics, and rolling-origin validation.
-
-Standalone; never reads the held-out fifth-day target into model development.
-
-    python scripts/06_feature_selection.py
-
-Workflow: Days 1-3 for fitting / screening, Day 4 for validation, Day 5
-untouched for the later regression script. Forecast issued after minute t has
-observations at t and earlier; the response is Y[t+h] for h in {1,15,30,60}.
-Validation origins advance through Day 4, using only already-observed data.
 """
 from __future__ import annotations
 

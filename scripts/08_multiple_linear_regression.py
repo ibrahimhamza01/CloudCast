@@ -2,11 +2,8 @@
 
 Run: python scripts/08_multiple_linear_regression.py
 Days 1-3: initial fitting and expanding-window CV. Day 4: validation.
-Days 1-4: refit prespecified feature sets and PCA dimension. Day 5: test.
-The strict evaluation requires the forecast origin to follow model fitting.
-Legacy target-aligned validation is retained for comparison with Script 06.
-SES(0.2) is a retrospective fixed-parameter comparator in the early CV folds.
-No model changes are made in response to held-out test accuracy.
+Days 1-4: refit prespecified feature sets and PCA dimension.
+Day 5: test.
 """
 from __future__ import annotations
 import argparse

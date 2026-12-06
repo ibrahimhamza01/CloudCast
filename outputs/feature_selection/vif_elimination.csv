@@ -1,0 +1,17 @@
+horizon,step,removed,VIF_before_removal,remaining_features
+1,1,code_request_count_now,134.98196658826336,11
+1,2,conversation_request_count_now,87.4532655588526,10
+1,3,y_now,36.63833745581144,9
+1,4,code_context_tokens_now,11.538738331163394,8
+15,1,code_request_count_now,135.31359242996822,11
+15,2,conversation_request_count_now,87.19802571496258,10
+15,3,y_now,36.55043608074128,9
+15,4,code_context_tokens_now,11.63450634512085,8
+30,1,code_request_count_now,135.9691702436203,11
+30,2,conversation_request_count_now,86.57394714377342,10
+30,3,y_now,36.45400743062707,9
+30,4,code_context_tokens_now,11.677140647465622,8
+60,1,code_request_count_now,136.84374491455867,11
+60,2,conversation_request_count_now,83.68016318167292,10
+60,3,y_now,35.337184251534644,9
+60,4,code_context_tokens_now,11.743848283138659,8

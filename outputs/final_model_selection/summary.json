@@ -1,0 +1,25 @@
+{
+  "selected_scale": "raw",
+  "selected_model": "SARIMA(0,1,1)(1,0,0)[1440]",
+  "selection_preserved": true,
+  "primary_horizon": 15,
+  "validation_date": "2024-05-15",
+  "validation_records": 84870,
+  "metrics_audited": 60,
+  "step7_baseline_records_audited": 33948,
+  "best_baseline_by_horizon": {
+    "1": "SES 0.2",
+    "15": "SES 0.2",
+    "30": "SES 0.2",
+    "60": "Seasonal naive"
+  },
+  "primary_RMSE": 29080.589375439686,
+  "primary_best_baseline_improvement_percent": 1.292468592742296,
+  "test_metrics_used": false,
+  "notes": [
+    "No fitting or model reselection. Step 7 file contains test rows, which are excluded before analysis.",
+    "ARMA on differences is represented by its integrated ARIMA counterpart.",
+    "Positive percentage means lower RMSE; reference denominator is the named baseline.",
+    "Day 4 has been reused for model development; improvements are descriptive."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "fit_rows": 4320,
+  "validation_rows": 1440,
+  "test_read": false,
+  "seasonal_period": 1440,
+  "coefficient_bound": 0.999,
+  "no_drift": true,
+  "method": "Explicit LM conditional SSE; analytic residual Jacobian; four starts; no parameter selection on test",
+  "notes": [
+    "ARMA on differences and ARIMA on levels share estimates.",
+    "Log inverse uses expm1 without bias correction.",
+    "Seasonal burn-in leaves only 1439 effective observations for D=1; covariance is local and approximate.",
+    "SSE and innovation variance cannot be compared across different scales or effective samples.",
+    "No model selected; use validation plus diagnostic evidence.",
+    "Local confidence intervals reflect conditional least squares under working innovation assumptions; residual adequacy is not established.",
+    "Fixed-origin horizon 1440 denotes the full path, not only the endpoint.",
+    "Convergence traces are normalized by each selected start, not comparable as absolute fit criteria."
+  ],
+  "causality_check": "PASS"
+}

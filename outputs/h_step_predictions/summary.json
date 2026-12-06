@@ -1,0 +1,35 @@
+{
+  "model": "SARIMA(0,1,1)(1,0,0)[1440]",
+  "coefficients": [
+    -0.728970533765328,
+    0.056778922970986974
+  ],
+  "fit_rows": 5760,
+  "test_rows": 1440,
+  "fit_through": "2024-05-15 23:59:00+00:00",
+  "test_start": "2024-05-16 00:00:00+00:00",
+  "test_end": "2024-05-16 23:59:00+00:00",
+  "refit_on_test": false,
+  "selection_on_test": false,
+  "rolling_horizons": [
+    1,
+    15,
+    30,
+    60
+  ],
+  "fixed_path_length": 1440,
+  "baseline_records_audited": {
+    "rolling": 33948,
+    "fixed": 8640
+  },
+  "fixed_path_audit": "PASS",
+  "forecast_causality": "PASS",
+  "forecast_records": 49686,
+  "notes": [
+    "Rolling predictions update innovations with observations through the origin; coefficients fixed.",
+    "Fixed-origin path never uses Day 5 observations as predictors.",
+    "Baseline references frozen from Step 7 validation; fixed and rolling tasks are not interchangeable.",
+    "Test day was previously examined for baseline/regression models; not a globally blind holdout.",
+    "No clipping or post-test model tuning."
+  ]
+}

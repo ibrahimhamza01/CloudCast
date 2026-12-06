@@ -1,0 +1,23 @@
+scale,model,variant,factor,pole_count,zero_count,pole_real,pole_imag,zero_real,zero_imag,distance,near_pair
+raw,"ARIMA(0,1,1)",original,nonseasonal stationary,0,1,,,,,,False
+raw,"ARIMA(0,1,1)",original,nonseasonal integration (not automatically removable),1,1,1.0,0.0,0.7276762561318544,0.0,0.2723237438681456,False
+raw,"ARIMA(1,1,1)",original,nonseasonal stationary,1,1,0.1440755088938089,0.0,0.8000959226795321,0.0,0.6560204137857232,False
+raw,"ARIMA(1,1,1)",original,nonseasonal integration (not automatically removable),1,1,1.0,0.0,0.8000959226795321,0.0,0.1999040773204679,False
+raw,"SARIMA(0,1,1)(1,0,0)[1440]",original,nonseasonal stationary,0,1,,,,,,False
+raw,"SARIMA(0,1,1)(1,0,0)[1440]",original,nonseasonal integration (not automatically removable),1,1,1.0,0.0,0.715949193785503,0.0,0.28405080621449696,False
+raw,"SARIMA(0,1,1)(1,0,0)[1440]",original,seasonal factors in w=z^1440,1,0,,,,,,False
+raw,"SARIMA(0,1,1)(0,1,1)[1440]",original,nonseasonal stationary,0,1,,,,,,False
+raw,"SARIMA(0,1,1)(0,1,1)[1440]",original,nonseasonal integration (not automatically removable),1,1,1.0,0.0,0.7229740977364926,0.0,0.27702590226350743,False
+raw,"SARIMA(0,1,1)(0,1,1)[1440]",original,seasonal integration in w=z^1440,1,1,1.0,0.0,0.6300331786325981,0.0,0.3699668213674019,False
+log,"ARIMA(0,1,1)",original,nonseasonal stationary,0,1,,,,,,False
+log,"ARIMA(0,1,1)",original,nonseasonal integration (not automatically removable),1,1,1.0,0.0,0.7440636277477201,0.0,0.25593637225227994,False
+log,"ARIMA(1,1,1)",original,nonseasonal stationary,1,1,0.1351317143317662,0.0,0.8080707237582151,0.0,0.6729390094264489,False
+log,"ARIMA(1,1,1)",original,nonseasonal integration (not automatically removable),1,1,1.0,0.0,0.8080707237582151,0.0,0.1919292762417849,False
+log,"SARIMA(0,1,1)(1,0,0)[1440]",original,nonseasonal stationary,0,1,,,,,,False
+log,"SARIMA(0,1,1)(1,0,0)[1440]",original,nonseasonal integration (not automatically removable),1,1,1.0,0.0,0.7182020521242141,0.0,0.28179794787578594,False
+log,"SARIMA(0,1,1)(1,0,0)[1440]",original,seasonal factors in w=z^1440,1,0,,,,,,False
+log,"SARIMA(0,1,1)(0,1,1)[1440]",original,nonseasonal stationary,0,1,,,,,,False
+log,"SARIMA(0,1,1)(0,1,1)[1440]",original,nonseasonal integration (not automatically removable),1,1,1.0,0.0,0.757410530087548,0.0,0.242589469912452,False
+log,"SARIMA(0,1,1)(0,1,1)[1440]",original,seasonal integration in w=z^1440,1,1,1.0,0.0,0.3369741818446031,0.0,0.663025818155397,False
+raw,"BJ(0,0,0,5,1)",original,noise H,5,1,0.4888584533654464,0.3036401518150934,0.9084560236965138,0.0,0.5179377016804512,False
+raw,"BJ(0,0,0,5,1)",original,input G,0,0,,,,,,False

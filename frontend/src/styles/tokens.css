@@ -1,0 +1,102 @@
+:root {
+  color-scheme: light;
+
+  --bg: #f5f5f6;
+  --surface: #ffffff;
+  --surface-secondary: #f0f0f2;
+  --surface-raised: #ffffff;
+  --text: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #a1a1aa;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-subtle: #eff6ff;
+  --accent-text: #ffffff;
+
+  --positive: #157347;
+  --positive-subtle: #f3faf6;
+  --negative: #b42318;
+  --negative-subtle: #fef3f2;
+  --warning: #92400e;
+  --warning-subtle: #fffbeb;
+
+  --chart-1: #2563eb;
+  --chart-2: #18181b;
+  --chart-3: #71717a;
+  --chart-4: #b45309;
+  --chart-5: #0f766e;
+  --chart-observed: #6d6d76;
+  --scale-low: #f4f4f5;
+  --scale-high: #1e40af;
+  --scale-negative: #b45309;
+  --scale-ink-strong: #ffffff;
+  --chart-wash: rgb(37 99 235 / 14%);
+  --chart-origin: #a1a1aa;
+  --partition-estimation: #f4f4f5;
+  --partition-validation: #eff6ff;
+  --partition-test: #fff7ed;
+  --partition-opacity: 0.72;
+  --overlay: rgb(24 24 27 / 42%);
+  --focus: #2563eb;
+
+  --font-sans: "Geist Variable", "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", "Cascadia Mono", ui-monospace, monospace;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-prose: 15px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-title: 28px;
+  --text-display: 34px;
+  --text-page: 28px;
+  --text-math-display: 1.24em;
+  --text-chart: 13px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --radius-sm: 4px;
+  --radius-control: 6px;
+  --radius-panel: 8px;
+
+  --border-width: 1px;
+  --shadow-none: none;
+  --shadow-overlay: none;
+  --shadow-menu: 0 16px 40px rgb(24 24 27 / 10%), 0 0 0 1px rgb(24 24 27 / 4%);
+
+  --duration: 120ms;
+
+  --sidebar-width: 232px;
+  --header-height: 56px;
+  --control-height: 34px;
+  --content-padding: 32px;
+  --content-max: 1680px;
+  --page-gutter: 32px;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --page-gutter: 16px;
+    --text-display: 30px;
+  }
+}

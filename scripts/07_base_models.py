@@ -1,9 +1,4 @@
 """CloudCast baseline forecasting: validation selection and held-out testing.
-
-Run from project root: python scripts/07_base_models.py
-Days 1-3: initial history; Day 4: validation; Day 5: testing.
-Rolling forecasts are issued after minute t and predict Y[t+h].
-The separate fixed-origin experiment predicts all 1440 test minutes at once.
 """
 from __future__ import annotations
 

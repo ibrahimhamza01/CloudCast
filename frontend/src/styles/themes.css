@@ -1,0 +1,44 @@
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #111113;
+  --surface: #19191c;
+  --surface-secondary: #232328;
+  --surface-raised: #1c1c21;
+  --text: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --border: #303036;
+  --border-strong: #3f3f46;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-subtle: #172033;
+  --accent-text: #0b1220;
+
+  --positive: #86efac;
+  --positive-subtle: #14261c;
+  --negative: #fca5a5;
+  --negative-subtle: #2a1616;
+  --warning: #fcd34d;
+  --warning-subtle: #2a2112;
+
+  --chart-1: #60a5fa;
+  --chart-2: #f4f4f5;
+  --chart-3: #a1a1aa;
+  --chart-4: #fbbf24;
+  --chart-5: #2dd4bf;
+  --chart-observed: #b4b4bc;
+  --scale-low: #1f1f23;
+  --scale-high: #60a5fa;
+  --scale-negative: #fbbf24;
+  --scale-ink-strong: #0b1220;
+  --chart-wash: rgb(96 165 250 / 20%);
+  --chart-origin: #71717a;
+  --partition-estimation: #1f1f23;
+  --partition-validation: #1c2432;
+  --partition-test: #241e1a;
+  --partition-opacity: 0.38;
+  --overlay: rgb(0 0 0 / 55%);
+  --focus: #60a5fa;
+  --shadow-menu: 0 16px 40px rgb(0 0 0 / 45%), 0 0 0 1px rgb(255 255 255 / 6%);
+}

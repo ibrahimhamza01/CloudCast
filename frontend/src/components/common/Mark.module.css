@@ -1,0 +1,29 @@
+.mark {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.history,
+.forecast,
+.origin {
+  fill: none;
+}
+
+.history {
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+.origin {
+  stroke: var(--chart-origin);
+  stroke-width: 1.25;
+}
+
+.forecast {
+  stroke: var(--accent);
+  stroke-width: 1.7;
+}
