@@ -1,19 +1,10 @@
 """CloudCast Holt-Winters experiment: diagnostics, validation selection, held-out test.
 
-Run from the project root:
-    python scripts/05_holt_winters.py
-
 Data split (one-minute observations; one seasonal period = 1,440 minutes):
     Days 1-3: fit Holt-Winters candidates
     Day 4:    select candidate by validation RMSE
     Days 1-4: refit the selected candidate
     Day 5:    evaluate ONCE on the held-out test day
-
-This compares fixed smoothing coefficients, not an exhaustive optimized search.
-The resulting one-origin 1,440-step forecasts are NOT substitutes for separate
-rolling 15-, 30-, and 60-minute forecasts.
-
-Standalone: does not import project_utils.py.
 """
 
 from __future__ import annotations

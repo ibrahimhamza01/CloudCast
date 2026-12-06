@@ -1,6 +1,4 @@
 """CloudCast section 16 residual diagnostics and model simplification. Run after Scripts 10 and 11.
-No Day 5 data read; no prior outputs changed. Uses saved fitted parameters and
-checks their SSE. Cancellation trials are refitted on a common fitting sample.
 """
 from pathlib import Path
 import argparse, importlib.util, sys, json

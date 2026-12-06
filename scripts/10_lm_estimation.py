@@ -1,8 +1,4 @@
 """CloudCast Section 14: explicit Levenberg-Marquardt parameter estimation.
-Run from project root: python scripts/10_lm_estimation.py
-Fits Days 1-3; validates Day 4 only; never reads Day 5.
-Conditional sum of squared innovations, zero presample innovations, no drift.
-ARMA on differenced data and the corresponding integrated model share estimates.
 """
 from __future__ import annotations
 import argparse

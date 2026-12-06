@@ -1,7 +1,4 @@
 """CloudCast Section 17: compare retained models; freeze selection on Day 4;
-refit selected specification on Days 1–4 and issue an unseen full-day path.
-Run from repo: python scripts/13_forecast_function.py
-No Day 5 observations are loaded or scored. Scripts 07, 10, 11, 12 required.
 """
 from __future__ import annotations
 import argparse, importlib.util, sys, json

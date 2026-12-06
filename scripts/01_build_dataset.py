@@ -1,23 +1,49 @@
+
 """Aggregate the two Azure LLM request traces into one-minute workload data."""
 
 from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 from pathlib import Path
 
 import pandas as pd
 
-from project_utils import PROJECT_ROOT, resolve_from_root, write_json
+
+# Project paths
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
+def resolve_from_root(path: str | Path) -> Path:
+    """Resolve relative paths against the CloudCast project root."""
+    path = Path(path).expanduser()
+    return path if path.is_absolute() else PROJECT_ROOT / path
+
+
+def write_json(path: str | Path, data: dict[str, object]) -> None:
+    """Write metadata to JSON, including Pandas timestamps."""
+    path = resolve_from_root(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    with path.open("w", encoding="utf-8") as handle:
+        json.dump(data, handle, indent=2, default=str)
+        handle.write("\n")
 
 
 EXPECTED_RAW_COLUMNS = ["TIMESTAMP", "ContextTokens", "GeneratedTokens"]
-DEFAULT_CODE_FILE = PROJECT_ROOT / "data" / "raw" / "AzureLLMInferenceTrace_code_1week.csv"
+
+DEFAULT_CODE_FILE = (
+    PROJECT_ROOT / "data" / "raw" / "AzureLLMInferenceTrace_code_1week.csv"
+)
+
 DEFAULT_CONVERSATION_FILE = (
     PROJECT_ROOT / "data" / "raw" / "AzureLLMInferenceTrace_conv_1week.csv"
 )
-DEFAULT_OUTPUT_FILE = PROJECT_ROOT / "data" / "processed" / "azure_llm_one_minute.csv"
 
+DEFAULT_OUTPUT_FILE = (
+    PROJECT_ROOT / "data" / "processed" / "azure_llm_one_minute.csv"
+)
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)

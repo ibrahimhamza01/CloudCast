@@ -1,8 +1,4 @@
 """CloudCast ARMA/ARIMA/SARIMA preliminary order identification (Section 13).
-Run from CloudCast root: python scripts/09_order_determination.py
-Only the first three days are read. No Day 4/5 fitting, forecasts or selection.
-GPAC rows j=0,...,7 (candidate MA order), columns k=1,...,7 (AR order).
-This script identifies candidate structure; it does not estimate final models.
 """
 from __future__ import annotations
 
