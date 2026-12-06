@@ -6,16 +6,16 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { LoadingState } from './components/ui/LoadingState.tsx'
 import { ThemeProvider } from './hooks/useTheme.tsx'
 import { AppLayout } from './layouts/AppLayout.tsx'
-import { MethodologyPage } from './pages/Methodology/MethodologyPage.tsx'
-import { ModelComparisonPage } from './pages/ModelComparison/ModelComparisonPage.tsx'
-import { ModelDiagnosticsPage } from './pages/ModelDiagnostics/ModelDiagnosticsPage.tsx'
 import { NotFoundPage } from './pages/NotFound/NotFoundPage.tsx'
-import { TimeSeriesAnalysisPage } from './pages/TimeSeriesAnalysis/TimeSeriesAnalysisPage.tsx'
 import { queryClient } from './services/queryClient.ts'
 
 const HomePage = lazy(() => import('./pages/Home/HomePage.tsx'))
 const ForecastLabPage = lazy(() => import('./pages/ForecastLab/ForecastLabPage.tsx'))
 const DataExplorerPage = lazy(() => import('./pages/DataExplorer/DataExplorerPage.tsx'))
+const TimeSeriesAnalysisPage = lazy(() => import('./pages/TimeSeriesAnalysis/TimeSeriesAnalysisPage.tsx'))
+const ModelComparisonPage = lazy(() => import('./pages/ModelComparison/ModelComparisonPage.tsx'))
+const ModelDiagnosticsPage = lazy(() => import('./pages/ModelDiagnostics/ModelDiagnosticsPage.tsx'))
+const MethodologyPage = lazy(() => import('./pages/Methodology/MethodologyPage.tsx'))
 
 export default function App() {
   return (
@@ -49,10 +49,38 @@ export default function App() {
                     </Suspense>
                   }
                 />
-                <Route path="analysis" element={<TimeSeriesAnalysisPage />} />
-                <Route path="models" element={<ModelComparisonPage />} />
-                <Route path="diagnostics" element={<ModelDiagnosticsPage />} />
-                <Route path="methodology" element={<MethodologyPage />} />
+                <Route
+                  path="analysis"
+                  element={
+                    <Suspense fallback={<LoadingState label="Loading the statistical analysis" />}>
+                      <TimeSeriesAnalysisPage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="models"
+                  element={
+                    <Suspense fallback={<LoadingState label="Loading the model performance results" />}>
+                      <ModelComparisonPage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="diagnostics"
+                  element={
+                    <Suspense fallback={<LoadingState label="Loading the model diagnostics" />}>
+                      <ModelDiagnosticsPage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="methodology"
+                  element={
+                    <Suspense fallback={<LoadingState label="Loading the research overview" />}>
+                      <MethodologyPage />
+                    </Suspense>
+                  }
+                />
                 <Route path="*" element={<NotFoundPage />} />
               </Route>
             </Routes>

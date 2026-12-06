@@ -1,0 +1,7 @@
+family,p,d,q,P,D,Q,s,series,role,evidence
+ARMA,0,0,1,0,0,0,0,log_diff,primary,Dominant negative lag-1 ACF and near-zero GPAC row j=1
+ARMA,1,0,1,0,0,0,0,log_diff,alternative,"Tentative small AR contribution: GPAC (j=1,k=1), (j=1,k=2); no stable full column"
+ARIMA,0,1,1,0,0,0,0,log,primary,Stationary MA(1) component after first differencing
+ARIMA,1,1,1,0,0,0,0,log,alternative,"Stationary ARMA(1,1) component after first differencing"
+SARIMA,0,1,1,1,0,0,1440,log,exploratory D=0,Weak positive daily-lag ACF after first differencing; avoid unnecessary seasonal integration
+SARIMA,0,1,1,0,1,1,1440,log,seasonal differencing sensitivity,Negative seasonal ACF after double differencing; potential overdifferencing and cancellation

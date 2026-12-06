@@ -1,6 +1,7 @@
 export type ChartPalette = {
   background: string
   text: string
+  fontSize: number
   muted: string
   grid: string
   series: string[]
@@ -23,6 +24,7 @@ export function readChartPalette(): ChartPalette {
   return {
     background: pick('--surface'),
     text: pick('--text'),
+    fontSize: Number.parseFloat(pick('--text-chart')) || 13,
     muted: pick('--text-secondary'),
     grid: pick('--border'),
     series: [pick('--chart-1'), pick('--chart-2'), pick('--chart-3'), pick('--chart-4'), pick('--chart-5')],
@@ -40,7 +42,7 @@ export function readChartPalette(): ChartPalette {
   }
 }
 
-export function chartFont(palette: ChartPalette, size = 12) {
+export function chartFont(palette: ChartPalette, size = palette.fontSize) {
   return {
     family: 'Geist Variable, Segoe UI, sans-serif',
     color: palette.muted,

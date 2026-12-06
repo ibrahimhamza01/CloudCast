@@ -340,8 +340,22 @@ export type ComparisonRow = {
   n: number | null
   metrics: ComparisonMetrics
   selected: boolean
+  role: 'selected' | 'candidate' | 'baseline' | 'comparator'
+  selection_pool: boolean
+  redundant: boolean
+  duplicate_of: string | null
   source: string
   details: Record<string, unknown>
+}
+
+export type ComparisonReference = {
+  baseline: string
+  basis: string
+  n: number | null
+  baseline_rmse: number
+  selected_rmse: number
+  improvement_percent: number
+  source: string
 }
 
 export type ComparisonResponse = {
@@ -351,6 +365,9 @@ export type ComparisonResponse = {
   selection_horizon: number
   selection_model: string
   selection_scale: string
+  selection_criterion: string
+  selection_pool_size: number | null
+  reference: ComparisonReference | null
   note: string
   unavailable_sources: string[]
   rows: ComparisonRow[]

@@ -1,0 +1,106 @@
+{
+  "identification_rows": 4320,
+  "first_minute": "2024-05-12 00:00:00+00:00",
+  "last_minute": "2024-05-14 23:59:00+00:00",
+  "seasonal_period": 1440,
+  "gpac_rows": 8,
+  "gpac_columns": 7,
+  "gpac_series": [
+    "diff",
+    "log_diff",
+    "double_diff",
+    "log_double_diff"
+  ],
+  "gpac_self_test": "PASS",
+  "selected_orders": [
+    {
+      "family": "ARMA",
+      "p": 0,
+      "d": 0,
+      "q": 1,
+      "P": 0,
+      "D": 0,
+      "Q": 0,
+      "s": 0,
+      "series": "log_diff",
+      "role": "primary",
+      "evidence": "Dominant negative lag-1 ACF and near-zero GPAC row j=1"
+    },
+    {
+      "family": "ARMA",
+      "p": 1,
+      "d": 0,
+      "q": 1,
+      "P": 0,
+      "D": 0,
+      "Q": 0,
+      "s": 0,
+      "series": "log_diff",
+      "role": "alternative",
+      "evidence": "Tentative small AR contribution: GPAC (j=1,k=1), (j=1,k=2); no stable full column"
+    },
+    {
+      "family": "ARIMA",
+      "p": 0,
+      "d": 1,
+      "q": 1,
+      "P": 0,
+      "D": 0,
+      "Q": 0,
+      "s": 0,
+      "series": "log",
+      "role": "primary",
+      "evidence": "Stationary MA(1) component after first differencing"
+    },
+    {
+      "family": "ARIMA",
+      "p": 1,
+      "d": 1,
+      "q": 1,
+      "P": 0,
+      "D": 0,
+      "Q": 0,
+      "s": 0,
+      "series": "log",
+      "role": "alternative",
+      "evidence": "Stationary ARMA(1,1) component after first differencing"
+    },
+    {
+      "family": "SARIMA",
+      "p": 0,
+      "d": 1,
+      "q": 1,
+      "P": 1,
+      "D": 0,
+      "Q": 0,
+      "s": 1440,
+      "series": "log",
+      "role": "exploratory D=0",
+      "evidence": "Weak positive daily-lag ACF after first differencing; avoid unnecessary seasonal integration"
+    },
+    {
+      "family": "SARIMA",
+      "p": 0,
+      "d": 1,
+      "q": 1,
+      "P": 0,
+      "D": 1,
+      "Q": 1,
+      "s": 1440,
+      "series": "log",
+      "role": "seasonal differencing sensitivity",
+      "evidence": "Negative seasonal ACF after double differencing; potential overdifferencing and cancellation"
+    }
+  ],
+  "validation_and_test_read": false,
+  "notes": [
+    "GPAC uses normalized sample autocorrelation, symmetric for negative lags; rows j start at 0 and columns k at 1.",
+    "Unstable denominator systems are marked NA, not zero. Large finite values are not clipped in CSV.",
+    "GPAC is an identification aid; finite-sample cells are not formal significance tests.",
+    "Seasonal ACF is biased-normalization ACF; overlap-specific Pearson correlations are a separate descriptive statistic.",
+    "Only three identification days; seasonal AR/MA orders cannot be identified reliably from a high-order seasonal GPAC.",
+    "ARMA on first differences is the stationary component of ARIMA on levels; not independent competing models on the same scale.",
+    "Candidate orders are fixed from the reviewed Azure Days 1\u20133 results, not automatically selected for arbitrary data.",
+    "No parameters estimated; candidate orders require LM estimation and validation. Raw first differences are an alternative scale."
+  ]
+}

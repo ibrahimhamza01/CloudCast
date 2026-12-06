@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: cloudcast
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/readiness
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: CLOUDCAST_ENV
+        value: production
+      - key: WEB_CONCURRENCY
+        value: '1'
+      - key: GUNICORN_THREADS
+        value: '2'
+      - key: GUNICORN_TIMEOUT
+        value: '60'

@@ -15,9 +15,11 @@ def health():
 
 @bp.get("/readiness")
 def readiness():
-    """Essential dataset and forecast inputs are loaded."""
+    """The dataset, forecasting engine, and deployed application are ready."""
     loaded = services()
-    ready = loaded.dataset.ready and loaded.forecast.ready
-    problems = [*loaded.dataset.problems, *loaded.forecast.problems]
+    ready = loaded.dataset.ready and loaded.forecast.ready and not loaded.deployment_problems
+    problems = [*loaded.dataset.problems, *loaded.forecast.problems, *loaded.deployment_problems]
     body = {"ready": ready, "problems": problems}
-    return json_response(body, 200 if ready else 503)
+    response, status = json_response(body, 200 if ready else 503)
+    response.headers["Cache-Control"] = "no-store"
+    return response, status

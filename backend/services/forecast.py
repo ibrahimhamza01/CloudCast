@@ -144,7 +144,8 @@ class ForecastService:
                 ),
                 "innovations": (
                     "Conditional innovations with zero presample values. "
-                    "Innovations after the origin are set to zero."
+                    "Point forecasts use the conditional expectation of zero for future innovations; "
+                    "the realized future innovations are unknown."
                 ),
             },
         }

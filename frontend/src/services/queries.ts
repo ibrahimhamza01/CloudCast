@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 
 import { ApiError, getJson, postJson } from './api.ts'
 import type {
@@ -16,6 +16,22 @@ import type {
   WorkloadSeriesResponse,
   WorkloadVariable,
 } from '../types/api.ts'
+import type {
+  BjInnovationsResponse,
+  BoxJenkinsResponse,
+  CorrelationResponse,
+  DecompositionResponse,
+  EstimationResponse,
+  FeaturesResponse,
+  FixedOriginResponse,
+  IdentificationResponse,
+  ParametersResponse,
+  ResidualSeriesResponse,
+  ResidualsResponse,
+  SelectionResponse,
+  StationarityResponse,
+  StationaritySeriesResponse,
+} from '../types/research.ts'
 
 // Midday on the held-out test day, fixed before the path was inspected.
 export const FORECAST_PREVIEW = {
@@ -192,6 +208,36 @@ export function useComparison(protocol: string | null, horizon: number | null) {
     },
   })
 }
+
+/** Published research artifacts never change while the app is running. */
+function useResearch<T>(path: string, params?: Record<string, string> | null, enabled = true) {
+  const query = params ? `?${new URLSearchParams(params)}` : ''
+  return useQuery({
+    queryKey: ['research', path, query],
+    enabled,
+    staleTime: Infinity,
+    placeholderData: keepPreviousData,
+    queryFn: ({ signal }) => getJson<T>(`/api/research/${path}${query}`, signal),
+  })
+}
+
+export const useStationarity = () => useResearch<StationarityResponse>('stationarity')
+export const useStationaritySeries = (transformation: string) =>
+  useResearch<StationaritySeriesResponse>('stationarity/series', { transformation })
+export const useDecomposition = (method: string) => useResearch<DecompositionResponse>('decomposition', { method })
+export const useFeatures = () => useResearch<FeaturesResponse>('features')
+export const useIdentification = () => useResearch<IdentificationResponse>('identification')
+export const useCorrelations = (series: string) =>
+  useResearch<CorrelationResponse>('identification/correlations', { series })
+export const useSelection = () => useResearch<SelectionResponse>('selection')
+export const useFixedOrigin = () => useResearch<FixedOriginResponse>('fixed-origin')
+export const useParameters = () => useResearch<ParametersResponse>('parameters')
+export const useResiduals = () => useResearch<ResidualsResponse>('residuals')
+export const useResidualSeries = (scale: string, model: string) =>
+  useResearch<ResidualSeriesResponse>('residuals/series', { scale, model })
+export const useEstimation = () => useResearch<EstimationResponse>('estimation')
+export const useBoxJenkins = () => useResearch<BoxJenkinsResponse>('box-jenkins')
+export const useBjInnovations = (scale: string) => useResearch<BjInnovationsResponse>('box-jenkins/innovations', { scale })
 
 export function useReplayCatalog() {
   return useQuery({

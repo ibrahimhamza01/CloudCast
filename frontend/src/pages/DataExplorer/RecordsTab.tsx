@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 
 import { Button } from '../../components/ui/Button.tsx'
 import { Disclosure, DisclosureGroup } from '../../components/ui/Disclosure.tsx'
+import { datasetLicenseUrl, datasetUrl } from '../../projectLinks.ts'
 import type { WorkloadRecord, WorkloadVariable } from '../../types/api.ts'
 import { downloadCsv } from '../../utils/csv.ts'
 import { formatCount } from '../../utils/format.ts'
@@ -153,7 +154,7 @@ export function RecordsTab({ records, period, columns, onColumns, sort, onSort, 
         <Button onClick={() => setPage(pageCount - 1)} disabled={safePage >= pageCount - 1}>Last</Button>
       </div>
       <p className={styles.note}>
-        The export contains every matching row in the current sort order, not just this page, with the selected columns and exact recorded values. Timestamps are UTC minute starts.
+        The CSV includes every matching row, with the selected columns and current sort order. Timestamps are UTC arrival-minute starts. Credit the <a className={styles.sourceLink} href={datasetUrl}>Microsoft Azure trace</a> under <a className={styles.sourceLink} href={datasetLicenseUrl}>CC BY 4.0</a> when sharing these one-minute aggregates.
       </p>
     </div>
   )

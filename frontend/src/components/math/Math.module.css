@@ -18,7 +18,14 @@
 .inline :global(.katex),
 .scroll :global(.katex) {
   color: var(--text);
+}
+
+.inline :global(.katex) {
   font-size: 1.05em;
+}
+
+.scroll :global(.katex) {
+  font-size: var(--text-math-display);
 }
 
 .scroll :global(.katex-display) {

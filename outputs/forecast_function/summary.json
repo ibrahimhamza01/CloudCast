@@ -1,0 +1,25 @@
+{
+  "selection_rule": "Minimum Day 4 strict 15-minute RMSE among nine retained statistical models; baseline comparators not selection candidates in Section 17",
+  "selected_scale": "raw",
+  "selected_model": "SARIMA(0,1,1)(1,0,0)[1440]",
+  "validation_RMSE": 29080.589375439686,
+  "best_baseline": "SES 0.2",
+  "best_baseline_RMSE": 29461.368307810266,
+  "improvement_percent": 1.292468592742296,
+  "fit_rows": 5760,
+  "validation_rows": 1440,
+  "test_observations_read": false,
+  "validation_forecasts_audited": 50922,
+  "max_saved_prediction_difference": 1.1641532182693481e-10,
+  "forecast_causality": "PASS",
+  "refit_status": "step_converged",
+  "negative_future_predictions": 0,
+  "notes": [
+    "Day 4 was reused for model refinement; no independent test inference here.",
+    "ARMA on differences and ARIMA on levels are equivalent after integration.",
+    "Only original retained models eligible; cancellation and sparse pruning trials excluded per Step 12.",
+    "Baseline model names taken from Step 7; validation metrics recomputed on strict origins.",
+    "No future inputs or actual targets used; no forecast clipping or log bias correction.",
+    "Local coefficient intervals are conditional; residual misspecification remains."
+  ]
+}

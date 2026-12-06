@@ -54,10 +54,13 @@
   --text-title: 28px;
   --text-display: 34px;
   --text-page: 28px;
+  --text-math-display: 1.24em;
+  --text-chart: 13px;
 
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
+  --weight-bold: 700;
 
   --leading-tight: 1.25;
   --leading-normal: 1.5;

@@ -251,5 +251,5 @@ function noteFor(forecast: ForecastResponse): string {
     forecast.actual_availability.status === 'complete'
       ? 'Demand after the origin is shown only for comparison.'
       : 'Some minutes after the origin have no recorded demand to compare.'
-  return `This is one historical forecast, not a rolling evaluation and not live telemetry. The origin, ${formatUtc(forecast.origin, true)}, is midday on the held-out test day. It was fixed before the path was drawn, not chosen for a flattering error. The horizon is ${forecast.horizon} minutes, the study’s primary evaluation length. The ${forecast.parameter_set} coefficients were fit through ${formatUtc(forecast.fit_through, true)} and were not updated with later observations. The model is ${forecast.model}. No prediction interval is drawn, because the study did not produce one. ${comparison}`
+  return `This is one historical forecast from midday on Day 5, ${formatUtc(forecast.origin, true)}. The horizon is ${forecast.horizon} minutes, the study’s primary evaluation length. The ${forecast.parameter_set} coefficients for ${forecast.model} were fitted through ${formatUtc(forecast.fit_through, true)} and frozen. The research provides point forecasts only. ${comparison}`
 }

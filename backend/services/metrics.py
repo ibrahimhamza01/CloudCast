@@ -41,6 +41,16 @@ PROTOCOL_NOTES = {
 
 METRIC_KEYS = ("MAE", "MSE", "RMSE", "sMAPE", "Bias", "error_variance", "negative_predictions")
 
+SELECTION_CRITERION = (
+    "Minimum strict Day 4 15-minute RMSE among the nine retained statistical candidate models"
+)
+
+# Different files name the same baseline differently.
+MODEL_ALIASES = {
+    "Daily seasonal naive": "Seasonal naive",
+    "Persistence": "Naive",
+}
+
 
 class MetricsService:
     """Serve saved metrics with their source files attached."""
@@ -77,6 +87,8 @@ class MetricsService:
                 code="artifact_unavailable",
                 details={"artifacts": unavailable},
             )
+        _mark_redundant(rows)
+        pool = sum(1 for row in rows if row["selection_pool"] and not row["redundant"])
         return {
             "protocol": protocol,
             "horizon": horizon,
@@ -84,10 +96,63 @@ class MetricsService:
             "selection_horizon": 15,
             "selection_model": SELECTED_MODEL,
             "selection_scale": "raw",
+            "selection_criterion": SELECTION_CRITERION,
+            "selection_pool_size": pool if protocol == "strict_validation" else None,
+            "reference": self._reference(protocol, horizon, unavailable),
             "note": PROTOCOL_NOTES[protocol],
             "unavailable_sources": unavailable,
             "rows": rows,
         }
+
+    def _reference(self, protocol: str, horizon: int, unavailable: list[str]) -> dict[str, object] | None:
+        """The baseline the selected model is compared with under this protocol."""
+        if protocol == "strict_validation":
+            summary = self._optional_json("selection_summary", unavailable)
+            table = self._optional_csv("selected_vs_baselines", unavailable)
+            if summary is None or table is None:
+                return None
+            baseline = summary["best_baseline_by_horizon"].get(str(horizon))
+            match = table[
+                (table["scale"] == "raw")
+                & (table["model"] == SELECTED_MODEL)
+                & (table["horizon"] == horizon)
+                & (table["baseline"] == baseline)
+            ]
+            if match.empty:
+                return None
+            record = match.iloc[0]
+            return {
+                "baseline": str(baseline),
+                "basis": "Lowest strict Day 4 validation RMSE among baselines at this horizon",
+                "n": _int(record["n"]),
+                "baseline_rmse": float(record["baseline_RMSE"]),
+                "selected_rmse": float(record["RMSE"]),
+                "improvement_percent": float(record["improvement_percent"]),
+                "source": "final_model_selection/selected_vs_baselines.csv",
+            }
+        if protocol in {"strict_test_rolling", "fixed_origin_test"}:
+            table = self._optional_csv("baseline_improvements", unavailable)
+            if table is None:
+                return None
+            mode = "rolling" if protocol == "strict_test_rolling" else "fixed"
+            match = table[
+                (table["mode"] == mode)
+                & (table["horizon"] == horizon)
+                & table["validation_selected_reference"].map(_is_true)
+            ]
+            if match.empty:
+                return None
+            record = match.iloc[0]
+            return {
+                "baseline": str(record["baseline"]),
+                "basis": "Baseline chosen on strict validation, fixed before the test day was scored",
+                "n": _int(record["n"]),
+                "baseline_rmse": float(record["baseline_RMSE"]),
+                "selected_rmse": float(record["SARIMA_RMSE"]),
+                "improvement_percent": float(record["improvement_percent"]),
+                "source": "h_step_predictions/baseline_improvements.csv",
+            }
+        return None
 
     def overview(self) -> dict[str, object]:
         summary = self.dataset.summary()
@@ -172,14 +237,18 @@ class MetricsService:
         rows: list[dict[str, object]] = []
         unavailable: list[str] = []
         official = self._optional_csv("validation_metrics", unavailable)
+        eligible = self._selection_pool(unavailable)
         if official is not None:
             subset = official[official["horizon"] == horizon]
             for record in subset.to_dict(orient="records"):
+                scale = str(record["scale"])
+                model = str(record["model"])
+                in_pool = (scale, model) in eligible if eligible is not None else scale != "baseline"
                 rows.append(
                     _row(
-                        model=str(record["model"]),
+                        model=model,
                         family=str(record["family"]),
-                        scale=str(record["scale"]),
+                        scale=scale,
                         scale_inferred=False,
                         split="validation",
                         protocol="strict_validation",
@@ -187,6 +256,7 @@ class MetricsService:
                         n=_int(record["n"]),
                         metrics=_metrics(record),
                         source="forecast_function/validation_metrics.csv",
+                        selection_pool=in_pool,
                     )
                 )
         earlier = self._optional_csv("lm_validation_metrics", unavailable)
@@ -209,7 +279,49 @@ class MetricsService:
                         source="lm_estimation/validation_metrics.csv",
                     )
                 )
+        regression = self._optional_csv("mlr_validation_candidates", unavailable)
+        if regression is not None:
+            summary = self._optional_json("mlr_summary", unavailable)
+            retained = None
+            if summary is not None:
+                retained = (summary.get("models") or {}).get(str(horizon), {}).get("model")
+            subset = regression[
+                (regression["evaluation"] == "strict_origin_aligned")
+                & (regression["horizon"] == horizon)
+                & regression["model"].astype(str).str.startswith("OLS")
+            ]
+            for record in subset.to_dict(orient="records"):
+                model = str(record["model"])
+                features = record.get("features")
+                rows.append(
+                    _row(
+                        model=model,
+                        family="Regression",
+                        scale="raw",
+                        scale_inferred=True,
+                        split="validation",
+                        protocol="strict_validation",
+                        horizon=horizon,
+                        n=_int(record["n"]),
+                        metrics=_metrics(record),
+                        source="multiple_linear_regression/validation_candidates.csv",
+                        details={
+                            "n_features": _int(record.get("n_features")),
+                            "features": [] if not isinstance(features, str) else [
+                                item.strip() for item in features.split(";") if item.strip()
+                            ],
+                            "retained_specification": retained == model,
+                        },
+                    )
+                )
         return rows, unavailable
+
+    def _selection_pool(self, unavailable: list[str]) -> set[tuple[str, str]] | None:
+        table = self._optional_csv("primary_comparison", unavailable)
+        if table is None:
+            return None
+        eligible = table[table["eligible_for_section17_selection"].map(_is_true)]
+        return {(str(scale), str(model)) for scale, model in zip(eligible["scale"], eligible["model"])}
 
     def _strict_test(self, horizon: int) -> tuple[list[dict[str, object]], list[str]]:
         rows: list[dict[str, object]] = []
@@ -480,7 +592,9 @@ def _row(
     metrics: dict[str, float | int | None],
     source: str,
     details: dict[str, object] | None = None,
+    selection_pool: bool = False,
 ) -> dict[str, object]:
+    selected = model == SELECTED_MODEL and scale == "raw"
     return {
         "model": model,
         "display_name": model,
@@ -492,10 +606,52 @@ def _row(
         "horizon": horizon,
         "n": n,
         "metrics": metrics,
-        "selected": model == SELECTED_MODEL and scale == "raw",
+        "selected": selected,
+        "role": _role(family, selected),
+        "selection_pool": selection_pool,
+        "redundant": False,
+        "duplicate_of": None,
         "source": source,
         "details": details or {},
     }
+
+
+def _role(family: str, selected: bool) -> str:
+    if selected:
+        return "selected"
+    if family == "Baseline":
+        return "baseline"
+    if family in {"Regression", "Holt-Winters"}:
+        return "comparator"
+    return "candidate"
+
+
+def _mark_redundant(rows: list[dict[str, object]]) -> None:
+    """Flag rows that repeat an earlier row from another file with identical values."""
+    seen: dict[tuple[str, str], dict[str, object]] = {}
+    for row in rows:
+        model = str(row["model"])
+        key = (MODEL_ALIASES.get(model, model), str(row["scale"]))
+        first = seen.get(key)
+        if first is None:
+            seen[key] = row
+            continue
+        if first["n"] == row["n"] and _same_metrics(first["metrics"], row["metrics"]):
+            row["redundant"] = True
+            row["duplicate_of"] = first["source"]
+
+
+def _same_metrics(left: object, right: object) -> bool:
+    assert isinstance(left, dict) and isinstance(right, dict)
+    compared = 0
+    for key in ("MAE", "RMSE", "sMAPE"):
+        a, b = left.get(key), right.get(key)
+        if a is None or b is None:
+            continue
+        compared += 1
+        if abs(float(a) - float(b)) > 1e-9 * max(1.0, abs(float(a))):
+            return False
+    return compared > 0
 
 
 def _metrics(record: dict[str, Any]) -> dict[str, float | int | None]:

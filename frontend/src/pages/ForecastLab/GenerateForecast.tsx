@@ -441,7 +441,7 @@ function ForecastReading({ forecast, showActuals }: { forecast: ForecastResponse
   const setName = forecast.parameter_set === 'operational' ? 'operational' : 'validation'
   return (
     <div className={styles.reading}>
-      <h2>Predicted demand</h2>
+      <h2>Final predicted demand</h2>
       <p className={styles.heroLabel}>At {formatUtc(summary.final.target, true)}</p>
       <p className={styles.hero}>{formatDemand(summary.final.prediction)}</p>
       <p className={styles.heroUnit}>generated tokens per minute</p>
@@ -490,7 +490,7 @@ function ForecastReading({ forecast, showActuals }: { forecast: ForecastResponse
               ? `Scored on all ${formatCount(metrics.count)} minutes.`
               : `Scored on ${formatCount(metrics.count)} matched minutes. ${formatCount(availability.unobserved_targets)} minutes extend past the trace and are not scored.`}
             {' '}{metrics.meanError > 0 ? 'On average the forecast was lower than recorded demand.' : metrics.meanError < 0 ? 'On average the forecast was higher than recorded demand.' : 'On average the forecast matched the recorded level.'}
-            {' '}These figures describe this single starting point, not the rolling evaluation.
+            {' '}These figures use one starting point. MAE, RMSE, and mean error are in generated tokens per minute. sMAPE is a percentage.
           </p>
         </>
       ) : null}
@@ -523,7 +523,7 @@ function AdvancedSettings({
               onChange={() => onParameterSet('operational')}
             />
             <span>
-              <strong>Operational.</strong> The default. Coefficients were fitted through the end of 15 May 2024 and are the ones used for the held-out day.
+              <strong>Operational.</strong> The default. These coefficients were fitted through the end of 15 May 2024 and used for the final Day 5 evaluation.
             </span>
           </label>
           <label>

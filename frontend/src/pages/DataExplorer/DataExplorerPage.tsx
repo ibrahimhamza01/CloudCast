@@ -75,7 +75,7 @@ function Introduction({ dataset }: { dataset: DatasetResponse }) {
   return (
     <>
       <p className={styles.lede}>
-        Historical one-minute observations of inference demand on two Azure language-model services, code completion and conversation. This is a fixed record from May 2024, not live telemetry. Generated tokens per minute measure how much output the models produced, a proxy for inference workload. They do not measure GPU utilization or infrastructure capacity.
+        Five days of historical observations from two Azure language-model services, code completion and conversation. Context and generated-token counts are grouped by the UTC minute in which their requests arrived. Generated-token demand serves as a workload proxy.
       </p>
       <dl className={styles.factStrip}>
         <div>

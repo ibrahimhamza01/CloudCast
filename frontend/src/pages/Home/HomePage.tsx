@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
+import { ResearchReportLink } from '../../components/research/ResearchReport.tsx'
 import { ButtonLink, TextLink } from '../../components/ui/Button.tsx'
+import buttons from '../../components/ui/Button.module.css'
 import { ErrorState } from '../../components/ui/ErrorState.tsx'
 import { ApiError } from '../../services/api.ts'
 import { queryClient } from '../../services/queryClient.ts'
@@ -21,7 +23,7 @@ const STEPS = [
   {
     index: '02',
     title: 'Tokens record the work',
-    body: 'Each response is made of generated tokens, the units of text a model produces. Tokens per minute indicate demand. They do not measure GPU use or available capacity.',
+    body: 'Generated tokens are the units of text a model produces. CloudCast groups these counts by request arrival minute to estimate inference demand.',
   },
   {
     index: '03',
@@ -137,9 +139,7 @@ function DatasetSection() {
         <div>
           <h2 id="dataset-title">The record behind the forecast</h2>
           <p className={styles.sectionLead}>
-            Generated tokens are the units of text produced by language models. The number generated per minute is a
-            measurable indicator of inference workload. It is not GPU utilization, infrastructure capacity, or a
-            hardware requirement.
+            Each request’s context and generated tokens are counted in its UTC arrival minute. Generated-token demand is a workload proxy. GPU utilization, infrastructure capacity, and hardware requirements need separate measurements.
           </p>
           <p className={styles.later}>
             <TextLink to="/data">Explore the recorded data</TextLink>
@@ -228,6 +228,9 @@ function FindingsSection() {
         />
       ) : null}
       {overview.data ? <FindingsBody overview={overview.data} /> : null}
+      <p className={styles.note}>
+        <ResearchReportLink className={buttons.textLink}>Read the full research report</ResearchReportLink>
+      </p>
     </section>
   )
 }
@@ -274,11 +277,11 @@ function FindingsBody({ overview }: { overview: OverviewResponse }) {
       ) : null}
       <p className={styles.note}>{limitationText(overview)}</p>
       <div className={styles.researchLinks}>
+        <TextLink to="/analysis">Statistical Analysis</TextLink>
         <TextLink to="/models">Model Performance</TextLink>
         <TextLink to="/diagnostics">Model Diagnostics</TextLink>
         <TextLink to="/methodology">About the Research</TextLink>
       </div>
-      <p className={styles.phaseNote}>Detailed statistics are not populated in this phase.</p>
     </>
   )
 }

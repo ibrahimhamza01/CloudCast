@@ -1,0 +1,3 @@
+model,trend_strength,seasonality_strength,residual_rolling_variance_cv,residual_units
+additive,0.8065132975978758,0.7346960915954797,0.4959183642391805,generated_tokens
+multiplicative_log_scale,0.8627967617289843,0.7452982337969323,0.4015465000333981,log1p_generated_tokens

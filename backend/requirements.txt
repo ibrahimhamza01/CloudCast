@@ -3,6 +3,7 @@
 # forecast artifacts. Flask is the only web framework imported by this app.
 # Matplotlib, NumPy, pandas, and SciPy are imported by scripts 10 and 13.
 flask==3.1.2
+gunicorn==27.0.1
 matplotlib==3.11.2
 numpy==2.5.4
 pandas==2.3.3

@@ -170,7 +170,7 @@ class DatasetService:
             "estimation_validation_test": {
                 "initial_estimation": self._window(0, 4319, "Days 1-3 parameter estimation"),
                 "validation": self._window(4320, 5759, "Day 4 validation"),
-                "test": self._window(5760, 7199, "Day 5 held-out test"),
+                "test": self._window(5760, 7199, "Day 5 final test"),
                 "final_training_refit": self._window(
                     0, 5759, "Days 1-4 refit of the selected specification"
                 ),

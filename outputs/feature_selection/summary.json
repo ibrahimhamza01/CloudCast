@@ -1,0 +1,189 @@
+{
+  "design": "Rolling-origin direct forecasts Y[t+h] from features available by minute t",
+  "horizons": [
+    1,
+    15,
+    30,
+    60
+  ],
+  "training_rows": 5760,
+  "untouched_test_rows": 1440,
+  "fit_target_end_exclusive": 4320,
+  "validation_target_rows": 1440,
+  "raw_input_column_count": 10,
+  "raw_standardized_rank": 6,
+  "raw_rank_deficient": true,
+  "all_raw_identities_exact": true,
+  "initial_1min_max_vif": 134.98196658826336,
+  "pca_components_95pct_one_minute": 5,
+  "vif_limit": 10.0,
+  "model_selection_rule": "Validation RMSE within 1% of minimum; prefer fewer features",
+  "selected_by_horizon": {
+    "1": {
+      "model": "OLS PCA 95%",
+      "validation_RMSE": 23135.785401892106,
+      "n_features": 5,
+      "features": [
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5"
+      ],
+      "vif_reduced_features": [
+        "y_lag_1",
+        "y_lag_5",
+        "y_lag_15",
+        "y_lag_60",
+        "y_lag_1440",
+        "conversation_context_tokens_now",
+        "target_tod_sin",
+        "target_tod_cos"
+      ],
+      "backward_features": [
+        "y_now",
+        "y_lag_1",
+        "y_lag_5",
+        "y_lag_15",
+        "code_request_count_now",
+        "code_context_tokens_now",
+        "conversation_context_tokens_now",
+        "target_tod_cos"
+      ]
+    },
+    "15": {
+      "model": "OLS backward",
+      "validation_RMSE": 29538.93192077177,
+      "n_features": 12,
+      "features": [
+        "y_now",
+        "y_lag_1",
+        "y_lag_5",
+        "y_lag_15",
+        "y_lag_60",
+        "y_lag_1440",
+        "code_request_count_now",
+        "conversation_request_count_now",
+        "code_context_tokens_now",
+        "conversation_context_tokens_now",
+        "target_tod_sin",
+        "target_tod_cos"
+      ],
+      "vif_reduced_features": [
+        "y_lag_1",
+        "y_lag_5",
+        "y_lag_15",
+        "y_lag_60",
+        "y_lag_1440",
+        "conversation_context_tokens_now",
+        "target_tod_sin",
+        "target_tod_cos"
+      ],
+      "backward_features": [
+        "y_now",
+        "y_lag_1",
+        "y_lag_5",
+        "y_lag_15",
+        "y_lag_60",
+        "y_lag_1440",
+        "code_request_count_now",
+        "conversation_request_count_now",
+        "code_context_tokens_now",
+        "conversation_context_tokens_now",
+        "target_tod_sin",
+        "target_tod_cos"
+      ]
+    },
+    "30": {
+      "model": "OLS backward",
+      "validation_RMSE": 34567.221325936494,
+      "n_features": 12,
+      "features": [
+        "y_now",
+        "y_lag_1",
+        "y_lag_5",
+        "y_lag_15",
+        "y_lag_60",
+        "y_lag_1440",
+        "code_request_count_now",
+        "conversation_request_count_now",
+        "code_context_tokens_now",
+        "conversation_context_tokens_now",
+        "target_tod_sin",
+        "target_tod_cos"
+      ],
+      "vif_reduced_features": [
+        "y_lag_1",
+        "y_lag_5",
+        "y_lag_15",
+        "y_lag_60",
+        "y_lag_1440",
+        "conversation_context_tokens_now",
+        "target_tod_sin",
+        "target_tod_cos"
+      ],
+      "backward_features": [
+        "y_now",
+        "y_lag_1",
+        "y_lag_5",
+        "y_lag_15",
+        "y_lag_60",
+        "y_lag_1440",
+        "code_request_count_now",
+        "conversation_request_count_now",
+        "code_context_tokens_now",
+        "conversation_context_tokens_now",
+        "target_tod_sin",
+        "target_tod_cos"
+      ]
+    },
+    "60": {
+      "model": "OLS backward",
+      "validation_RMSE": 42127.8378597755,
+      "n_features": 11,
+      "features": [
+        "y_now",
+        "y_lag_1",
+        "y_lag_5",
+        "y_lag_60",
+        "y_lag_1440",
+        "code_request_count_now",
+        "conversation_request_count_now",
+        "code_context_tokens_now",
+        "conversation_context_tokens_now",
+        "target_tod_sin",
+        "target_tod_cos"
+      ],
+      "vif_reduced_features": [
+        "y_lag_1",
+        "y_lag_5",
+        "y_lag_15",
+        "y_lag_60",
+        "y_lag_1440",
+        "conversation_context_tokens_now",
+        "target_tod_sin",
+        "target_tod_cos"
+      ],
+      "backward_features": [
+        "y_now",
+        "y_lag_1",
+        "y_lag_5",
+        "y_lag_60",
+        "y_lag_1440",
+        "code_request_count_now",
+        "conversation_request_count_now",
+        "code_context_tokens_now",
+        "conversation_context_tokens_now",
+        "target_tod_sin",
+        "target_tod_cos"
+      ]
+    }
+  },
+  "cautions": [
+    "Day 5 withheld; never used for feature selection or hyperparameter tuning.",
+    "All validation forecasts use observed features up to each rolling forecast origin.",
+    "OLS p-values from backward elimination are exploratory with autocorrelated data.",
+    "PCA variance explained is not predictive accuracy, and components reduce interpretability.",
+    "This selection is for rolling-origin 1/15/30/60-minute forecasting, not full-day one-origin forecasts."
+  ]
+}

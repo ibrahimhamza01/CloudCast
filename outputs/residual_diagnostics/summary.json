@@ -1,0 +1,17 @@
+{
+  "fit_rows": 4320,
+  "validation_rows": 1440,
+  "test_read": false,
+  "original_models": 9,
+  "cancellations_accepted": 0,
+  "saved_forecast_audit": "PASS",
+  "causality_check": "PASS",
+  "notes": [
+    "Parameter covariance and intervals are conditional local estimates, not proof of parameter unbiasedness.",
+    "Mean error HAC test is approximate; no proof of unbiased estimator.",
+    "One-step variance ratios are matched horizon, not necessarily identical workload regimes; multi-step ratios descriptive only.",
+    "BJ conditional errors use observed input, operational forecasts predict input.",
+    "Near-pair threshold 0.10 in reciprocal-root plane or seasonal factor plane is heuristic; seasonal phase roots are not treated as close solely due to long period.",
+    "Day 4 reused; Day 5 not read. Coefficient pruning recommendation is separate from accepted cancellation and is not automatically adopted."
+  ]
+}

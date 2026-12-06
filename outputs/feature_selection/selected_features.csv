@@ -1,0 +1,5 @@
+horizon,selected_model,validation_RMSE,n_features,features
+1,OLS PCA 95%,23135.785401892106,5,PC1; PC2; PC3; PC4; PC5
+15,OLS backward,29538.93192077177,12,y_now; y_lag_1; y_lag_5; y_lag_15; y_lag_60; y_lag_1440; code_request_count_now; conversation_request_count_now; code_context_tokens_now; conversation_context_tokens_now; target_tod_sin; target_tod_cos
+30,OLS backward,34567.221325936494,12,y_now; y_lag_1; y_lag_5; y_lag_15; y_lag_60; y_lag_1440; code_request_count_now; conversation_request_count_now; code_context_tokens_now; conversation_context_tokens_now; target_tod_sin; target_tod_cos
+60,OLS backward,42127.8378597755,11,y_now; y_lag_1; y_lag_5; y_lag_60; y_lag_1440; code_request_count_now; conversation_request_count_now; code_context_tokens_now; conversation_context_tokens_now; target_tod_sin; target_tod_cos
